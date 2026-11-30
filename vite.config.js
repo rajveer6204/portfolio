@@ -8,4 +8,6 @@ export default defineConfig({
     react(),
     tailwindcss(),
   ],
+  // Expose both VITE_ and NEXT_PUBLIC_ prefixes so both formats work seamlessly
+  envPrefix: ['VITE_', 'NEXT_PUBLIC_'],
 })

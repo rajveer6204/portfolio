@@ -1,10 +1,15 @@
 import { createClient } from '@supabase/supabase-js';
 
-// Read Vite environment variables (supports both current publishable key and legacy anon key)
-const rawUrl = import.meta.env.VITE_SUPABASE_URL;
+// Read environment variables (supports both Vite and Next.js public prefixes)
+const rawUrl = 
+  import.meta.env.VITE_SUPABASE_URL || 
+  import.meta.env.NEXT_PUBLIC_SUPABASE_URL;
+
 const rawKey = 
   import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY || 
-  import.meta.env.VITE_SUPABASE_ANON_KEY;
+  import.meta.env.VITE_SUPABASE_ANON_KEY ||
+  import.meta.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ||
+  import.meta.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 
 // Sanitize inputs (auto-clean accidental duplicate protocol e.g. "hhttps://" and whitespace)
 export const sanitizeUrl = (url) => {
