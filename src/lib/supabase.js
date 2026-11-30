@@ -1,10 +1,28 @@
 import { createClient } from '@supabase/supabase-js';
 
 // Read Vite environment variables (supports both current publishable key and legacy anon key)
-const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
-const supabaseKey = 
+const rawUrl = import.meta.env.VITE_SUPABASE_URL;
+const rawKey = 
   import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY || 
   import.meta.env.VITE_SUPABASE_ANON_KEY;
+
+// Sanitize inputs (auto-clean accidental duplicate protocol e.g. "hhttps://" and whitespace)
+export const sanitizeUrl = (url) => {
+  if (!url) return '';
+  let clean = url.trim();
+  if (clean.startsWith('hhttps://')) clean = clean.replace('hhttps://', 'https://');
+  return clean;
+};
+
+export const sanitizeKey = (key) => {
+  if (!key) return '';
+  let clean = key.trim();
+  if (clean.startsWith('ssb_')) clean = clean.replace('ssb_', 'sb_');
+  return clean;
+};
+
+const supabaseUrl = sanitizeUrl(rawUrl);
+const supabaseKey = sanitizeKey(rawKey);
 
 /**
  * Checks if real credentials have been provided in the .env file.
