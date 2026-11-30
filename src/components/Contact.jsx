@@ -327,9 +327,28 @@ export const Contact = () => {
                   className="mb-6 p-4 rounded-2xl bg-red-50 border border-red-200 text-red-900 flex items-start gap-3"
                 >
                   <AlertCircle className="w-5 h-5 text-red-600 shrink-0 mt-0.5" />
-                  <div className="text-sm">
+                  <div className="text-sm w-full">
                     <p className="font-bold">Submission Issue</p>
                     <p className="mt-0.5 text-red-800">{statusMessage}</p>
+                    {statusMessage.includes('GRANT') && (
+                      <div className="mt-2.5 p-3 bg-red-100/80 rounded-xl text-xs font-mono border border-red-200">
+                        <p className="font-semibold text-red-950 font-sans mb-1">
+                          Run this query in your Supabase SQL Editor:
+                        </p>
+                        <code className="text-red-900 font-bold block select-all">
+                          GRANT ALL ON TABLE inquiries TO anon, authenticated;<br />
+                          GRANT USAGE ON SCHEMA public TO anon, authenticated;
+                        </code>
+                        <a
+                          href="https://supabase.com/dashboard/project/amiiezgmgopvvueqzxej/sql/new"
+                          target="_blank"
+                          rel="noreferrer"
+                          className="inline-block mt-2 font-sans font-bold text-red-700 underline hover:text-red-950"
+                        >
+                          👉 Click here to open your Supabase SQL Editor
+                        </a>
+                      </div>
+                    )}
                   </div>
                 </motion.div>
               )}

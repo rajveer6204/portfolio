@@ -38,10 +38,14 @@ export const submitInquiry = async ({ name, email, phone, subject, message }) =>
 
     if (error) {
       console.error('Supabase Database Error:', error);
+      const isPermissionDenied = error.code === '42501' || error.message?.includes('permission denied');
       return {
         success: false,
         isConfigError: false,
-        message: error.message || 'Database error: failed to insert inquiry.'
+        isPermissionError: isPermissionDenied,
+        message: isPermissionDenied
+          ? 'PostgreSQL Permission Needed: In your Supabase SQL Editor, run: GRANT ALL ON TABLE inquiries TO anon, authenticated; to allow submissions.'
+          : (error.message || 'Database error: failed to insert inquiry.')
       };
     }
 
