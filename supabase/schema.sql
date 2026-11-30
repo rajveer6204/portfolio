@@ -43,7 +43,11 @@ CREATE TABLE IF NOT EXISTS inquiries (
 -- 2. Enable Row Level Security (RLS)
 ALTER TABLE inquiries ENABLE ROW LEVEL SECURITY;
 
--- 3. Policy: Allow visitors (unauthenticated/anon & authenticated) to insert inquiries
+-- 3. Grant table access to anon and authenticated roles (Required by PostgreSQL)
+GRANT USAGE ON SCHEMA public TO anon, authenticated;
+GRANT ALL ON TABLE inquiries TO anon, authenticated;
+
+-- 4. Policy: Allow visitors (unauthenticated/anon & authenticated) to insert inquiries
 CREATE POLICY "Allow public to submit inquiries"
     ON inquiries
     FOR INSERT

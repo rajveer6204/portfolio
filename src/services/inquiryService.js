@@ -34,8 +34,7 @@ export const submitInquiry = async ({ name, email, phone, subject, message }) =>
           message: message.trim(),
           status: 'new'
         }
-      ])
-      .select();
+      ]);
 
     if (error) {
       console.error('Supabase Database Error:', error);
