@@ -109,7 +109,7 @@ export const siteConfig = {
       subtitle: "My personal developer portfolio website.",
       description: "Modern, high-performance portfolio website built from scratch with React, Tailwind CSS, Vite, and Framer Motion to showcase my coding journey and work.",
       tech: ["React", "Tailwind CSS", "Vite"],
-      liveUrl: "#",
+      liveUrl: "https://rajveer-portfolio-nine.vercel.app/",
       githubUrl: "https://github.com/rajveer6204",
       category: "Portfolio",
       badge: "This Website",
