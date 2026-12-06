@@ -81,11 +81,8 @@ export const Navbar = ({ activeProfile, onSwitchProfile, onOpenResume }) => {
           className="flex items-center gap-2 focus:outline-hidden focus:ring-2 focus:ring-[#E50914] rounded-md px-1"
           aria-label="Rajveer Singh Home"
         >
-          <span className="font-display text-2xl sm:text-3xl text-[#E50914] tracking-wider leading-none">
-            R
-          </span>
-          <span className="text-[11px] font-extrabold tracking-[0.26em] text-[#F5F5F1] uppercase">
-            SERIES
+          <span className="font-display text-xl sm:text-2xl font-bold text-[#F5F5F1] tracking-wider leading-none">
+            RAJVEER<span className="text-[#E50914]">.DEV</span>
           </span>
         </a>
 
