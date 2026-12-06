@@ -36,13 +36,15 @@ export const Hero = () => {
             </h1>
 
             {/* Headline */}
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-slate-900 leading-snug mb-4">
-              {personalInfo.headline.part1}{' '}
-              <span>{personalInfo.headline.part2} </span>
-              <span className="text-lime-500 font-extrabold underline decoration-lime-300 decoration-wavy decoration-2">
-                {personalInfo.headline.accent}
-              </span>{' '}
-              <span>{personalInfo.headline.part3}</span>
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-slate-900 leading-tight tracking-tight mb-4">
+              <span className="block">{personalInfo.headline.part1}</span>
+              <span className="block mt-1">
+                {personalInfo.headline.part2}{' '}
+                <span className="text-lime-500 font-extrabold">
+                  {personalInfo.headline.accent}
+                </span>{' '}
+                {personalInfo.headline.part3}
+              </span>
             </h2>
 
             {/* Subtitle / Bio summary */}
