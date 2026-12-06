@@ -9,10 +9,10 @@ export const OpeningIntro = ({ onComplete }) => {
   const [revealed, setRevealed] = useState(shouldReduceMotion);
 
   // Beat 1 (0.0s): Centered "RAJVEER / THE SERIES"
-  // Beat 2 (0.85s): Title glides up + Portrait & Play button reveal seamlessly
+  // Beat 2 (0.75s): Title glides up + Large bright B&W portrait & Play button reveal
   useEffect(() => {
     if (shouldReduceMotion) return;
-    const timer = setTimeout(() => setRevealed(true), 850);
+    const timer = setTimeout(() => setRevealed(true), 750);
     return () => clearTimeout(timer);
   }, [shouldReduceMotion]);
 
@@ -30,96 +30,113 @@ export const OpeningIntro = ({ onComplete }) => {
   return (
     <motion.div
       initial={{ opacity: 1 }}
-      exit={{ opacity: 0, scale: 1.04, transition: { duration: 0.45, ease: 'easeInOut' } }}
-      className="fixed inset-0 z-[100] bg-[#050508] flex flex-col items-center justify-center px-6 py-8 select-none overflow-hidden"
+      exit={{ opacity: 0, scale: 1.03, transition: { duration: 0.45, ease: 'easeInOut' } }}
+      className="fixed inset-0 z-[100] h-[100svh] w-full bg-[#050508] flex flex-col items-center justify-center px-4 sm:px-6 py-4 select-none overflow-hidden"
       role="dialog"
       aria-label="Opening Intro"
     >
-      {/* Atmospheric crimson & purple spotlight */}
+      {/* Subtle dark red & burgundy ambient lighting */}
       <motion.div
         initial={{ opacity: 0.35 }}
         animate={{ opacity: revealed ? 0.85 : 0.45 }}
         transition={{ duration: 1.0 }}
-        className="absolute inset-0 bg-[radial-gradient(circle_at_50%_45%,rgba(229,9,20,0.24)_0%,rgba(88,28,135,0.14)_36%,transparent_68%)] pointer-events-none"
+        className="absolute inset-0 bg-[radial-gradient(circle_at_50%_46%,rgba(153,27,27,0.22)_0%,rgba(229,9,20,0.08)_38%,transparent_72%)] pointer-events-none"
       />
 
-      {/* Subtle top-right Skip Intro (matching 00:00/00:01) */}
+      {/* Top-right Skip Intro */}
       <button
         type="button"
         onClick={onComplete}
-        className="absolute top-6 right-6 z-20 text-[11px] font-semibold tracking-widest uppercase text-[#A1A1AA] hover:text-white transition-colors cursor-pointer"
+        className="absolute top-4 right-4 sm:top-6 sm:right-6 z-20 text-[11px] font-semibold tracking-[0.2em] uppercase text-[#A1A1AA] hover:text-white transition-colors cursor-pointer focus:outline-hidden focus:ring-2 focus:ring-[#E50914] rounded-sm px-2 py-1"
       >
         Skip Intro
       </button>
 
-      <div className="relative z-10 flex flex-col items-center text-center max-w-2xl w-full">
-        {/* Beat 1 -> Beat 2: Title starts centered, then smoothly glides up */}
+      {/* Main Centered Composition */}
+      <div className="relative z-10 flex flex-col items-center justify-center text-center max-w-3xl w-full">
+        {/* Title Block */}
         <motion.div
           layout
-          initial={shouldReduceMotion ? {} : { scale: 1.08, opacity: 0, y: 20 }}
+          initial={shouldReduceMotion ? {} : { scale: 1.06, opacity: 0, y: 16 }}
           animate={{ scale: 1, opacity: 1, y: 0 }}
-          transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
+          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
           className="flex flex-col items-center"
         >
-          <h1 className="font-display text-6xl sm:text-8xl md:text-9xl font-bold text-[#F5F5F1] tracking-[0.06em] leading-none drop-shadow-[0_0_40px_rgba(229,9,20,0.4)]">
+          <h1 className="font-display text-5xl sm:text-7xl lg:text-8xl font-bold text-[#F5F5F1] tracking-[0.06em] leading-none drop-shadow-[0_0_32px_rgba(255,255,255,0.18)]">
             {seriesMeta.brandName}
           </h1>
 
           <motion.p
-            initial={shouldReduceMotion ? {} : { opacity: 0, letterSpacing: '0.55em' }}
+            initial={shouldReduceMotion ? {} : { opacity: 0, letterSpacing: '0.5em' }}
             animate={{ opacity: 1, letterSpacing: '0.38em' }}
-            transition={{ duration: 0.7, delay: 0.2 }}
-            className="mt-2 text-[11px] sm:text-xs font-extrabold text-[#E50914] uppercase"
+            transition={{ duration: 0.65, delay: 0.2 }}
+            className="mt-1.5 text-[10px] sm:text-xs font-extrabold text-[#E50914] uppercase"
           >
             {seriesMeta.brandTag}
           </motion.p>
         </motion.div>
 
-        {/* Beat 2: Seamless feathered portrait + subtitle + Play button */}
+        {/* Portrait + Intro Text + Play Button */}
         {revealed && (
           <motion.div
-            initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 28 }}
+            initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-            className="relative flex flex-col items-center mt-2 sm:mt-4 w-full"
+            transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
+            className="relative flex flex-col items-center mt-4 sm:mt-5 w-full"
           >
             {personalInfo.profileImage && (
-              <div className="relative w-64 h-64 sm:w-80 sm:h-80 flex items-center justify-center">
-                <img
-                  src={personalInfo.profileImage}
-                  alt={personalInfo.name}
-                  className="w-full h-full object-cover object-top brightness-95 contrast-115"
-                  style={{
-                    WebkitMaskImage:
-                      'radial-gradient(ellipse 72% 76% at 50% 44%, #000 45%, rgba(0,0,0,0.6) 68%, transparent 95%)',
-                    maskImage:
-                      'radial-gradient(ellipse 72% 76% at 50% 44%, #000 45%, rgba(0,0,0,0.6) 68%, transparent 95%)'
-                  }}
+              <div className="relative flex items-center justify-center">
+                {/* Soft white spotlight behind portrait */}
+                <div
+                  aria-hidden="true"
+                  className="absolute w-72 h-72 sm:w-[420px] sm:h-[420px] rounded-full bg-[radial-gradient(circle,rgba(255,255,255,0.2)_0%,rgba(255,255,255,0.06)_45%,transparent_72%)] blur-xl pointer-events-none"
                 />
-                {/* Bottom fade into dark stage */}
-                <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#050508] via-[#050508]/75 to-transparent pointer-events-none" />
+
+                {/* Thin vertical decorative accent lines beside portrait */}
+                <div
+                  aria-hidden="true"
+                  className="hidden sm:block absolute -left-5 lg:-left-7 top-6 bottom-6 w-px bg-gradient-to-b from-transparent via-[#E50914]/80 to-transparent"
+                />
+                <div
+                  aria-hidden="true"
+                  className="hidden sm:block absolute -right-5 lg:-right-7 top-6 bottom-6 w-px bg-gradient-to-b from-transparent via-white/30 to-transparent"
+                />
+
+                {/* Large Bright B&W Portrait Frame */}
+                <div className="relative w-[74vw] max-w-[300px] h-[36svh] min-h-[210px] sm:w-[340px] sm:max-w-none sm:h-[42svh] lg:w-[400px] lg:h-[46svh] max-h-[420px] rounded-2xl overflow-hidden border border-white/20 shadow-[0_0_65px_rgba(255,255,255,0.14)] bg-[#0b0b10]">
+                  <img
+                    src={personalInfo.profileImage}
+                    alt={personalInfo.name}
+                    className="w-full h-full object-cover object-top grayscale brightness-115 contrast-115"
+                  />
+                  {/* Subtle bottom edge blend only, keeping face bright & clear */}
+                  <div className="absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-[#050508]/75 to-transparent pointer-events-none" />
+                </div>
               </div>
             )}
 
-            {/* Subtitle & Play Button overlapping the lower fade like the video */}
+            {/* Centered Intro Text & White Pill Play Button */}
             <motion.div
-              initial={shouldReduceMotion ? {} : { opacity: 0, y: 12 }}
+              initial={shouldReduceMotion ? {} : { opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55, delay: 0.25 }}
-              className="-mt-12 relative z-20 flex flex-col items-center"
+              transition={{ duration: 0.5, delay: 0.25 }}
+              className="mt-4 sm:mt-5 relative z-20 flex flex-col items-center px-2"
             >
-              <p className="text-[10px] sm:text-xs font-bold tracking-[0.22em] text-[#F5F5F1]/90 uppercase px-4">
-                {personalInfo.title} • {personalInfo.education}
+              <p className="text-[11px] sm:text-xs font-bold tracking-[0.24em] text-[#F5F5F1] uppercase">
+                ASPIRING FULL STACK DEVELOPER
+              </p>
+              <p className="mt-1 text-[10px] sm:text-[11px] font-medium tracking-[0.2em] text-[#A1A1AA] uppercase">
+                B.TECH CSE (FULL STACK DEVELOPMENT)
               </p>
 
               <motion.button
                 type="button"
                 onClick={onComplete}
-                whileHover={shouldReduceMotion ? {} : { scale: 1.07 }}
+                whileHover={shouldReduceMotion ? {} : { scale: 1.06 }}
                 whileTap={shouldReduceMotion ? {} : { scale: 0.96 }}
-                className="mt-4 inline-flex items-center gap-2.5 px-9 py-2.5 rounded-full bg-white hover:bg-white/90 text-[#050508] font-bold text-sm sm:text-base shadow-[0_0_35px_rgba(255,255,255,0.28)] transition-all cursor-pointer focus:outline-hidden focus:ring-2 focus:ring-[#E50914]"
+                className="group mt-4 sm:mt-5 inline-flex items-center gap-2.5 px-9 py-2.5 sm:py-3 rounded-full bg-white hover:bg-white/95 text-[#050508] font-bold text-sm sm:text-base shadow-[0_0_30px_rgba(255,255,255,0.28)] hover:shadow-[0_0_40px_rgba(229,9,20,0.45)] transition-all cursor-pointer focus:outline-hidden focus:ring-2 focus:ring-[#E50914]"
               >
-                <Play className="w-4 h-4 fill-current" />
+                <Play className="w-4 h-4 fill-current text-[#050508] transition-transform duration-200 group-hover:translate-x-0.5" />
                 <span>Play</span>
               </motion.button>
             </motion.div>
