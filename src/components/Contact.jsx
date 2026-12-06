@@ -271,19 +271,6 @@ export const Contact = () => {
               </div>
             </div>
 
-            {/* Quick Response Note */}
-            <div className="p-4 rounded-2xl bg-lime-50/90 border border-lime-200 text-xs text-slate-700 leading-relaxed">
-              <div className="flex items-center gap-2 mb-1.5">
-                <Sparkles className="w-4 h-4 text-lime-700" />
-                <span className="font-bold text-lime-950">
-                  Open to Opportunities
-                </span>
-              </div>
-              <p className="text-slate-600">
-                Looking for Software Developer / Full Stack internships and full-time roles. Feel free to use "Fill Demo" to test the contact form!
-              </p>
-            </div>
-
           </div>
 
           {/* Right Column: Full Responsive Contact Form Card */}
