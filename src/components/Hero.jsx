@@ -147,9 +147,10 @@ export const Hero = ({ onReplayIntro, onOpenResume }) => {
                   <img
                     src={personalInfo.profileImage}
                     alt={personalInfo.name}
-                    className="w-full h-full object-contain object-bottom brightness-105 contrast-110 drop-shadow-[0_0_35px_rgba(255,255,255,0.15)]"
+                    className="w-full h-full object-cover object-top brightness-95 contrast-110"
                   />
-                  <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#07070b] via-[#07070b]/60 to-transparent pointer-events-none z-10" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#07070b] via-transparent to-[#07070b]/30 pointer-events-none z-10" />
+                  <div className="absolute inset-0 bg-gradient-to-r from-[#07070b]/60 via-transparent to-transparent pointer-events-none z-10" />
                 </>
               ) : (
                 <div className="relative z-10 flex flex-col items-center p-6">

@@ -102,15 +102,15 @@ export const OpeningIntro = ({ onComplete }) => {
                   className="hidden sm:block absolute -right-5 lg:-right-7 top-6 bottom-6 w-px bg-gradient-to-b from-transparent via-white/30 to-transparent"
                 />
 
-                {/* Large Bright B&W Transparent Portrait (floats on dark stage) */}
-                <div className="relative w-[78vw] max-w-[320px] h-[38svh] min-h-[220px] sm:w-[360px] sm:max-w-none sm:h-[44svh] lg:w-[420px] lg:h-[48svh] max-h-[440px] flex items-end justify-center overflow-hidden">
+                {/* Large Bright B&W Portrait Frame */}
+                <div className="relative w-[74vw] max-w-[300px] h-[36svh] min-h-[210px] sm:w-[340px] sm:max-w-none sm:h-[42svh] lg:w-[400px] lg:h-[46svh] max-h-[420px] rounded-2xl overflow-hidden border border-white/20 shadow-[0_0_65px_rgba(255,255,255,0.14)] bg-[#0b0b10]">
                   <img
                     src={personalInfo.profileImage}
                     alt={personalInfo.name}
-                    className="w-full h-full object-contain object-bottom grayscale brightness-115 contrast-115 drop-shadow-[0_0_35px_rgba(255,255,255,0.18)]"
+                    className="w-full h-full object-cover object-top grayscale brightness-115 contrast-115"
                   />
-                  {/* Subtle bottom edge blend so torso fades cleanly into #050508 */}
-                  <div className="absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-[#050508] via-[#050508]/60 to-transparent pointer-events-none" />
+                  {/* Subtle bottom edge blend only, keeping face bright & clear */}
+                  <div className="absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-[#050508]/75 to-transparent pointer-events-none" />
                 </div>
               </div>
             )}
