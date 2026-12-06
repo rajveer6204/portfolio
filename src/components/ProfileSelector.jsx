@@ -5,7 +5,7 @@ import { siteConfig } from '../config/siteConfig';
 
 export const ProfileSelector = ({ onSelectProfile }) => {
   const shouldReduceMotion = useReducedMotion();
-  const { profiles, seriesMeta } = siteConfig;
+  const { profiles, seriesMeta, personalInfo } = siteConfig;
 
   const getIcon = (id) => {
     switch (id) {
@@ -52,14 +52,22 @@ export const ProfileSelector = ({ onSelectProfile }) => {
               className="group flex flex-col items-center text-center cursor-pointer focus:outline-hidden"
             >
               <div
-                className={`relative w-28 h-28 sm:w-32 sm:h-32 rounded-xl bg-gradient-to-br ${profile.gradient} flex items-center justify-center mb-3.5 shadow-xl border-2 border-transparent group-hover:border-white group-focus-visible:border-white transition-all`}
+                className={`relative w-28 h-28 sm:w-32 sm:h-32 rounded-xl bg-gradient-to-br ${profile.gradient} flex items-center justify-center mb-3.5 shadow-xl border-2 border-transparent group-hover:border-white group-focus-visible:border-white transition-all overflow-hidden`}
               >
                 {profile.badge === 'MAIN' && (
-                  <span className="absolute -top-2.5 right-2 px-2 py-0.5 rounded-sm bg-[#E50914] text-white text-[9px] font-extrabold tracking-widest uppercase shadow-md">
+                  <span className="absolute top-1.5 right-1.5 z-20 px-2 py-0.5 rounded-sm bg-[#E50914] text-white text-[9px] font-extrabold tracking-widest uppercase shadow-md">
                     MAIN
                   </span>
                 )}
-                {getIcon(profile.id)}
+                {profile.id === 'developer' && personalInfo.profileImage ? (
+                  <img
+                    src={personalInfo.profileImage}
+                    alt={personalInfo.name}
+                    className="w-full h-full object-cover object-top"
+                  />
+                ) : (
+                  getIcon(profile.id)
+                )}
               </div>
 
               <span className="text-sm sm:text-base font-bold text-[#F5F5F1] group-hover:text-white">

@@ -139,17 +139,21 @@ export const Hero = ({ onReplayIntro, onOpenResume }) => {
             transition={{ duration: 0.7, delay: 0.15 }}
             className="lg:col-span-5 flex justify-center lg:justify-end"
           >
-            <div className="relative w-72 h-80 sm:w-88 sm:h-[400px] rounded-2xl overflow-hidden bg-gradient-to-b from-[#1a1a24] via-[#111118] to-[#07070b] border border-white/12 shadow-[0_25px_70px_rgba(0,0,0,0.8)] flex flex-col items-center justify-center p-6 text-center">
-              <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_30%,rgba(229,9,20,0.22),transparent_65%)] pointer-events-none" />
+            <div className="relative w-72 h-80 sm:w-88 sm:h-[420px] rounded-2xl overflow-hidden bg-gradient-to-b from-[#1a1a24] via-[#111118] to-[#07070b] border border-white/12 shadow-[0_25px_70px_rgba(0,0,0,0.85)] flex flex-col items-center justify-center text-center">
+              <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_30%,rgba(229,9,20,0.2),transparent_68%)] pointer-events-none z-10" />
 
               {personalInfo.profileImage ? (
-                <img
-                  src={personalInfo.profileImage}
-                  alt={personalInfo.name}
-                  className="w-full h-full object-cover object-top"
-                />
+                <>
+                  <img
+                    src={personalInfo.profileImage}
+                    alt={personalInfo.name}
+                    className="w-full h-full object-cover object-top brightness-95 contrast-110"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#07070b] via-transparent to-[#07070b]/30 pointer-events-none z-10" />
+                  <div className="absolute inset-0 bg-gradient-to-r from-[#07070b]/60 via-transparent to-transparent pointer-events-none z-10" />
+                </>
               ) : (
-                <div className="relative z-10 flex flex-col items-center">
+                <div className="relative z-10 flex flex-col items-center p-6">
                   <div className="w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-[#07070b]/80 border-2 border-[#E50914]/50 flex items-center justify-center mb-5 shadow-[0_0_40px_rgba(229,9,20,0.25)]">
                     <User className="w-14 h-14 text-[#F5F5F1]/80" />
                   </div>
@@ -165,7 +169,7 @@ export const Hero = ({ onReplayIntro, onOpenResume }) => {
                 </div>
               )}
 
-              <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#07070b] to-transparent pointer-events-none" />
+              <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#07070b] to-transparent pointer-events-none z-10" />
             </div>
           </motion.div>
         </div>

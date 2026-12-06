@@ -33,7 +33,7 @@ export const siteConfig = {
     instagram: "https://www.instagram.com/",
     resumeUrl: "/resume.pdf",
     // Set to a real path in /public (e.g. "/profile.jpg") when you add your own photo
-    profileImage: null
+    profileImage: "/profile.jpg"
   },
 
   profiles: [
