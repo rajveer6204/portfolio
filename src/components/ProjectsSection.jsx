@@ -1,322 +1,146 @@
-import React from 'react';
-import { siteConfig } from '../config/siteConfig';
-import { ExternalLink, ArrowRight, Smartphone, Cloud, Code2, Laptop } from 'lucide-react';
+import React, { useState, Suspense, lazy } from 'react';
+import { motion, useReducedMotion } from 'framer-motion';
+import { ExternalLink, Info } from 'lucide-react';
 import { GithubIcon } from './SocialIcons';
-import { motion } from 'framer-motion';
+import { ProjectPoster } from './ProjectPoster';
+import { siteConfig } from '../config/siteConfig';
+
+const ProjectModal = lazy(() =>
+  import('./ProjectModal').then((m) => ({ default: m.ProjectModal }))
+);
 
 export const ProjectsSection = () => {
+  const shouldReduceMotion = useReducedMotion();
   const { projects } = siteConfig;
+  const [selectedCategory, setSelectedCategory] = useState('All');
+  const [activeProject, setActiveProject] = useState(null);
+
+  const categories = ['All', 'Android App', 'Cloud Web App', 'Full Stack Web', 'Frontend Foundations'];
+
+  const filtered =
+    selectedCategory === 'All'
+      ? projects
+      : projects.filter((p) => p.category === selectedCategory);
 
   return (
-    <section id="projects" className="py-12 sm:py-16 scroll-mt-24">
+    <section id="projects" className="py-16 sm:py-24 border-t border-white/5 bg-[#0B0B0F] scroll-mt-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Section Header (matching reference image) */}
-        <div className="flex items-center justify-between mb-8 sm:mb-10">
-          <div className="flex items-center gap-2">
-            <span className="w-1.5 h-6 bg-lime-400 rounded-full"></span>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-950 tracking-tight">
-              My Projects
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#E50914] mb-2">
+              ORIGINAL SERIES
+            </p>
+            <h2 className="font-display text-3xl sm:text-5xl text-[#F5F5F1] tracking-wide">
+              FEATURED PROJECTS
             </h2>
           </div>
 
-          <a
-            href="https://github.com/rajveer6204?tab=repositories"
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-slate-800 hover:text-lime-700 transition-colors group"
-          >
-            <span>View All Projects</span>
-            <ArrowRight className="w-4 h-4 text-lime-600 group-hover:translate-x-1 transition-transform" />
-          </a>
+          {/* Category Filter */}
+          <div className="flex flex-wrap gap-2">
+            {categories.map((cat) => (
+              <button
+                key={cat}
+                type="button"
+                onClick={() => setSelectedCategory(cat)}
+                className={`px-3.5 py-1.5 rounded-md text-xs font-semibold transition-all cursor-pointer focus:outline-hidden focus:ring-2 focus:ring-[#E50914] ${
+                  selectedCategory === cat
+                    ? 'bg-[#E50914] text-white'
+                    : 'bg-[#141418] text-[#A3A3AD] hover:text-white border border-white/10'
+                }`}
+              >
+                {cat}
+              </button>
+            ))}
+          </div>
         </div>
 
-        {/* 4 Projects Grid (matching reference mockup) */}
+        {/* Poster Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          
-          {/* ================= PROJECT 1: NearNest ================= */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.4 }}
-            className="bg-white rounded-3xl p-5 border border-lime-200/70 shadow-sm hover:shadow-md transition-all flex flex-col justify-between group"
-          >
-            <div>
-              {/* Card Header & Icon */}
-              <div className="flex items-center gap-3 mb-3">
-                <div className="w-10 h-10 rounded-2xl bg-lime-100 text-lime-700 flex items-center justify-center font-bold">
-                  <Smartphone className="w-5 h-5" />
-                </div>
-                <div>
-                  <h3 className="text-base font-extrabold text-slate-950 group-hover:text-lime-700 transition-colors">
-                    NearNest
+          {filtered.map((project, idx) => (
+            <motion.article
+              key={project.id}
+              initial={shouldReduceMotion ? {} : { opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-50px' }}
+              transition={{ duration: 0.4, delay: idx * 0.07 }}
+              whileHover={shouldReduceMotion ? {} : { y: -6 }}
+              className="group bg-[#141418] hover:bg-[#1C1C22] border border-white/10 hover:border-[#E50914]/60 rounded-2xl overflow-hidden flex flex-col justify-between transition-all duration-300 shadow-lg hover:shadow-[0_14px_35px_rgba(229,9,20,0.16)]"
+            >
+              <div>
+                <ProjectPoster project={project} />
+
+                <div className="p-5">
+                  <h3 className="text-lg font-extrabold text-[#F5F5F1] group-hover:text-white mb-1">
+                    {project.title}
                   </h3>
-                  <p className="text-[11px] font-semibold text-lime-600">Need It. Get It Nearby.</p>
-                </div>
-              </div>
+                  <p className="text-xs font-semibold text-[#E50914] mb-2.5">
+                    {project.tagline}
+                  </p>
+                  <p className="text-xs text-[#A3A3AD] leading-relaxed mb-4 line-clamp-3">
+                    {project.description}
+                  </p>
 
-              <p className="text-xs text-slate-600 leading-relaxed mb-4">
-                Community-based Android app for nearby essentials, sharing and convenience.
-              </p>
-
-              {/* Tags */}
-              <div className="flex flex-wrap gap-1.5 mb-4">
-                <span className="px-2 py-0.5 rounded-full bg-slate-100 text-[10px] font-medium text-slate-700">Kotlin</span>
-                <span className="px-2 py-0.5 rounded-full bg-slate-100 text-[10px] font-medium text-slate-700">Jetpack Compose</span>
-                <span className="px-2 py-0.5 rounded-full bg-slate-100 text-[10px] font-medium text-slate-700">Firebase</span>
-              </div>
-            </div>
-
-            {/* Mobile Visual Mockup */}
-            <div className="w-full h-32 bg-gradient-to-b from-lime-50 to-lime-100/60 rounded-2xl p-2 flex items-center justify-center mb-4 overflow-hidden border border-lime-150">
-              <div className="w-20 h-28 bg-slate-900 rounded-xl p-1 shadow-md border-2 border-slate-700 flex flex-col">
-                <div className="w-4 h-1 bg-slate-700 rounded-full mx-auto mb-1"></div>
-                <div className="w-full flex-1 bg-slate-950 rounded-lg p-1.5 flex flex-col justify-between">
-                  <div className="flex items-center justify-between text-[6px] text-lime-400 font-bold">
-                    <span>NearNest</span>
-                    <span>📍</span>
-                  </div>
-                  <div className="space-y-1">
-                    <div className="w-full h-2 bg-lime-400/30 rounded-xs"></div>
-                    <div className="w-3/4 h-2 bg-lime-400/20 rounded-xs"></div>
-                  </div>
-                  <div className="w-full py-0.5 bg-lime-400 text-slate-950 text-[6px] text-center font-bold rounded-xs">
-                    Get Nearby
+                  {/* Tech Stack Pills */}
+                  <div className="flex flex-wrap gap-1.5 mb-2">
+                    {project.tech.map((t) => (
+                      <span
+                        key={t}
+                        className="px-2 py-0.5 rounded-sm bg-white/5 border border-white/10 text-[10px] font-medium text-[#F5F5F1]/90"
+                      >
+                        {t}
+                      </span>
+                    ))}
                   </div>
                 </div>
               </div>
-            </div>
 
-            {/* Links */}
-            <div className="flex items-center justify-between pt-2 border-t border-slate-100 text-xs font-semibold">
-              <a
-                href="https://nearnest-website.vercel.app/"
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-1 text-slate-800 hover:text-lime-700"
-              >
-                <span>Live Demo</span>
-                <ExternalLink className="w-3 h-3 text-lime-600" />
-              </a>
-              <a
-                href="https://github.com/rajveer6204"
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-1 text-slate-800 hover:text-lime-700"
-              >
-                <span>GitHub</span>
-                <ExternalLink className="w-3 h-3 text-lime-600" />
-              </a>
-            </div>
-          </motion.div>
+              {/* Card Footer Actions */}
+              <div className="px-5 py-3.5 bg-[#101014] border-t border-white/10 flex items-center justify-between gap-2">
+                <button
+                  type="button"
+                  onClick={() => setActiveProject(project)}
+                  className="inline-flex items-center gap-1.5 text-xs font-bold text-[#F5F5F1] hover:text-[#E50914] transition-colors cursor-pointer focus:outline-hidden focus:ring-2 focus:ring-[#E50914] rounded-sm px-1"
+                >
+                  <Info className="w-3.5 h-3.5 text-[#E50914]" />
+                  <span>View Details</span>
+                </button>
 
-          {/* ================= PROJECT 2: Sky Vault ================= */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.4, delay: 0.08 }}
-            className="bg-white rounded-3xl p-5 border border-lime-200/70 shadow-sm hover:shadow-md transition-all flex flex-col justify-between group"
-          >
-            <div>
-              <div className="flex items-center gap-3 mb-3">
-                <div className="w-10 h-10 rounded-2xl bg-sky-100 text-sky-600 flex items-center justify-center font-bold">
-                  <Cloud className="w-5 h-5" />
-                </div>
-                <div>
-                  <h3 className="text-base font-extrabold text-slate-950 group-hover:text-sky-600 transition-colors">
-                    Sky Vault
-                  </h3>
-                  <p className="text-[11px] font-semibold text-sky-600">A Secure Mini Cloud File Storage System.</p>
+                <div className="flex items-center gap-2">
+                  {project.liveUrl && (
+                    <a
+                      href={project.liveUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="p-1.5 rounded-md bg-white/5 hover:bg-[#E50914] text-[#F5F5F1] transition-colors"
+                      aria-label={`${project.title} Live Website`}
+                      title="Live Website"
+                    >
+                      <ExternalLink className="w-3.5 h-3.5" />
+                    </a>
+                  )}
+                  <a
+                    href={project.githubUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="p-1.5 rounded-md bg-white/5 hover:bg-white/20 text-[#F5F5F1] transition-colors"
+                    aria-label={`${project.title} GitHub Repository`}
+                    title="GitHub Repository"
+                  >
+                    <GithubIcon className="w-3.5 h-3.5" />
+                  </a>
                 </div>
               </div>
-
-              <p className="text-xs text-slate-600 leading-relaxed mb-4">
-                Secure cloud storage with Firebase and Supabase authentication &amp; file controls.
-              </p>
-
-              <div className="flex flex-wrap gap-1.5 mb-4">
-                <span className="px-2 py-0.5 rounded-full bg-slate-100 text-[10px] font-medium text-slate-700">Firebase</span>
-                <span className="px-2 py-0.5 rounded-full bg-slate-100 text-[10px] font-medium text-slate-700">Supabase</span>
-                <span className="px-2 py-0.5 rounded-full bg-slate-100 text-[10px] font-medium text-slate-700">Web</span>
-              </div>
-            </div>
-
-            {/* Cloud Illustration Visual */}
-            <div className="w-full h-32 bg-gradient-to-b from-sky-50 to-sky-100/60 rounded-2xl p-2 flex items-center justify-center mb-4 overflow-hidden border border-sky-150">
-              <div className="flex flex-col items-center">
-                <div className="w-16 h-10 bg-sky-400 rounded-2xl flex items-center justify-center text-white shadow-md relative">
-                  <span className="text-lg">☁️</span>
-                  <div className="absolute -bottom-1 -right-1 w-5 h-5 bg-slate-900 rounded-full flex items-center justify-center text-[10px]">
-                    🔒
-                  </div>
-                </div>
-                <div className="flex gap-1.5 mt-2">
-                  <div className="w-6 h-3 bg-slate-800 rounded-xs flex items-center justify-center">
-                    <span className="w-1 h-1 bg-sky-400 rounded-full animate-ping"></span>
-                  </div>
-                  <div className="w-6 h-3 bg-slate-800 rounded-xs flex items-center justify-center">
-                    <span className="w-1 h-1 bg-lime-400 rounded-full"></span>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div className="flex items-center justify-between pt-2 border-t border-slate-100 text-xs font-semibold">
-              <a
-                href="https://sky-vault-three.vercel.app/"
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-1 text-slate-800 hover:text-sky-600"
-              >
-                <span>Live Demo</span>
-                <ExternalLink className="w-3 h-3 text-sky-500" />
-              </a>
-              <a
-                href="https://github.com/rajveer6204"
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-1 text-slate-800 hover:text-sky-600"
-              >
-                <span>GitHub</span>
-                <ExternalLink className="w-3 h-3 text-sky-500" />
-              </a>
-            </div>
-          </motion.div>
-
-          {/* ================= PROJECT 3: First HTML & CSS Project ================= */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.4, delay: 0.16 }}
-            className="bg-white rounded-3xl p-5 border border-lime-200/70 shadow-sm hover:shadow-md transition-all flex flex-col justify-between group"
-          >
-            <div>
-              <div className="flex items-center gap-3 mb-3">
-                <div className="w-10 h-10 rounded-2xl bg-orange-100 text-orange-600 flex items-center justify-center font-bold">
-                  <Code2 className="w-5 h-5" />
-                </div>
-                <div>
-                  <h3 className="text-base font-extrabold text-slate-950 group-hover:text-orange-600 transition-colors">
-                    My First Project
-                  </h3>
-                  <p className="text-[11px] font-semibold text-orange-600">HTML &amp; CSS Only</p>
-                </div>
-              </div>
-
-              <p className="text-xs text-slate-600 leading-relaxed mb-4">
-                My first web project built using HTML and CSS only to learn layout, structure, and styling fundamentals.
-              </p>
-
-              <div className="flex flex-wrap gap-1.5 mb-4">
-                <span className="px-2 py-0.5 rounded-full bg-slate-100 text-[10px] font-medium text-slate-700">HTML</span>
-                <span className="px-2 py-0.5 rounded-full bg-slate-100 text-[10px] font-medium text-slate-700">CSS</span>
-              </div>
-            </div>
-
-            {/* Clean HTML & CSS Visual Preview */}
-            <div className="w-full h-32 bg-gradient-to-b from-orange-50 to-orange-100/60 rounded-2xl p-2 flex items-center justify-center mb-4 overflow-hidden border border-orange-100">
-              <div className="w-24 h-16 bg-slate-900 rounded-lg p-1.5 flex flex-col justify-between shadow-md border border-slate-700">
-                <div className="flex items-center gap-1">
-                  <span className="w-1.5 h-1.5 rounded-full bg-red-400"></span>
-                  <span className="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
-                  <span className="w-1.5 h-1.5 rounded-full bg-lime-400"></span>
-                </div>
-                <div className="text-center font-mono text-[8px] text-orange-300 font-bold">
-                  &lt;html&gt; &amp; css
-                </div>
-                <div className="space-y-1">
-                  <div className="w-full h-1 bg-slate-700 rounded-xs"></div>
-                  <div className="w-2/3 h-1 bg-slate-700 rounded-xs"></div>
-                </div>
-              </div>
-            </div>
-
-            <div className="flex items-center justify-between pt-2 border-t border-slate-100 text-xs font-semibold">
-              <span className="text-slate-500 text-[11px]">Static Web</span>
-              <a
-                href="https://github.com/rajveer6204/PROJECT"
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-1 text-slate-800 hover:text-orange-600"
-              >
-                <span>GitHub</span>
-                <ExternalLink className="w-3 h-3 text-orange-500" />
-              </a>
-            </div>
-          </motion.div>
-
-          {/* ================= PROJECT 4: Developer Portfolio ================= */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.4, delay: 0.24 }}
-            className="bg-white rounded-3xl p-5 border border-lime-200/70 shadow-sm hover:shadow-md transition-all flex flex-col justify-between group"
-          >
-            <div>
-              <div className="flex items-center gap-3 mb-3">
-                <div className="w-10 h-10 rounded-2xl bg-lime-100 text-lime-700 flex items-center justify-center font-bold">
-                  <Laptop className="w-5 h-5" />
-                </div>
-                <div>
-                  <h3 className="text-base font-extrabold text-slate-950 group-hover:text-lime-700 transition-colors">
-                    Developer Portfolio
-                  </h3>
-                  <p className="text-[11px] font-semibold text-lime-600">This Website</p>
-                </div>
-              </div>
-
-              <p className="text-xs text-slate-600 leading-relaxed mb-4">
-                My personal developer portfolio website engineered with React, Vite, and Tailwind CSS.
-              </p>
-
-              <div className="flex flex-wrap gap-1.5 mb-4">
-                <span className="px-2 py-0.5 rounded-full bg-slate-100 text-[10px] font-medium text-slate-700">React</span>
-                <span className="px-2 py-0.5 rounded-full bg-slate-100 text-[10px] font-medium text-slate-700">Tailwind CSS</span>
-                <span className="px-2 py-0.5 rounded-full bg-slate-100 text-[10px] font-medium text-slate-700">Vite</span>
-              </div>
-            </div>
-
-            {/* Laptop Preview of Portfolio */}
-            <div className="w-full h-32 bg-gradient-to-b from-lime-50 to-lime-100/60 rounded-2xl p-2 flex items-center justify-center mb-4 overflow-hidden border border-lime-150">
-              <div className="w-24 h-16 bg-slate-900 rounded-t-lg p-1 flex flex-col justify-between shadow-md border border-slate-700">
-                <div className="w-full flex justify-between items-center px-1">
-                  <span className="text-[6px] text-lime-400 font-bold">&lt;R/&gt;</span>
-                  <div className="w-2 h-1 bg-lime-400 rounded-xs"></div>
-                </div>
-                <div className="text-center font-mono text-[8px] text-lime-400 font-extrabold">
-                  Rajveer.dev
-                </div>
-                <div className="w-full h-1 bg-slate-800 rounded-xs"></div>
-              </div>
-            </div>
-
-            <div className="flex items-center justify-between pt-2 border-t border-slate-100 text-xs font-semibold">
-              <a
-                href="#home"
-                className="inline-flex items-center gap-1 text-slate-800 hover:text-lime-700"
-              >
-                <span>Live Demo</span>
-                <ExternalLink className="w-3 h-3 text-lime-600" />
-              </a>
-              <a
-                href="https://github.com/rajveer6204"
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-1 text-slate-800 hover:text-lime-700"
-              >
-                <span>GitHub</span>
-                <ExternalLink className="w-3 h-3 text-lime-600" />
-              </a>
-            </div>
-          </motion.div>
-
+            </motion.article>
+          ))}
         </div>
-
       </div>
+
+      {/* Lazy-loaded Project Details Modal */}
+      {activeProject && (
+        <Suspense fallback={null}>
+          <ProjectModal project={activeProject} onClose={() => setActiveProject(null)} />
+        </Suspense>
+      )}
     </section>
   );
 };

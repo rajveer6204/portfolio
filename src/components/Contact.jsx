@@ -1,45 +1,38 @@
 import React, { useState } from 'react';
-import { siteConfig } from '../config/siteConfig';
-import { submitInquiry } from '../services/inquiryService';
+import { motion, useReducedMotion } from 'framer-motion';
 import { Mail, MapPin, Send, CheckCircle2, AlertCircle, Copy, Check, Loader2 } from 'lucide-react';
 import { GithubIcon, LinkedinIcon } from './SocialIcons';
-import { motion } from 'framer-motion';
+import { siteConfig } from '../config/siteConfig';
+import { submitInquiry } from '../services/inquiryService';
 
 export const Contact = () => {
-  const { personalInfo, contactForm } = siteConfig;
+  const shouldReduceMotion = useReducedMotion();
+  const { personalInfo } = siteConfig;
 
-  // Form Field States
   const [formData, setFormData] = useState({
     name: '',
     email: '',
     phone: '',
     subject: '',
     message: '',
-    // Honeypot field for spam protection (bots auto-fill this, humans don't see it)
     _honeypot: ''
   });
 
-  // Validation Errors & Interaction state
   const [errors, setErrors] = useState({});
   const [touched, setTouched] = useState({});
-
-  // Submission Statuses: 'idle' | 'loading' | 'success' | 'error' | 'config_notice'
   const [status, setStatus] = useState('idle');
   const [statusMessage, setStatusMessage] = useState('');
   const [copiedEmail, setCopiedEmail] = useState(false);
 
-  // Field validation rules
   const validate = (values) => {
     const errs = {};
 
-    // Name validation
     if (!values.name.trim()) {
       errs.name = 'Full name is required';
     } else if (values.name.trim().length < 2) {
       errs.name = 'Name must be at least 2 characters';
     }
 
-    // Email validation
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!values.email.trim()) {
       errs.email = 'Email address is required';
@@ -47,7 +40,6 @@ export const Contact = () => {
       errs.email = 'Please enter a valid email address';
     }
 
-    // Phone validation (optional)
     if (values.phone.trim()) {
       const phoneRegex = /^[+]?[(]?[0-9]{1,4}[)]?[-\s./0-9]{6,15}$/;
       if (!phoneRegex.test(values.phone.trim())) {
@@ -55,14 +47,12 @@ export const Contact = () => {
       }
     }
 
-    // Subject validation
     if (!values.subject.trim()) {
       errs.subject = 'Subject is required';
     } else if (values.subject.trim().length < 3) {
       errs.subject = 'Subject must be at least 3 characters';
     }
 
-    // Message validation
     if (!values.message.trim()) {
       errs.message = 'Message cannot be empty';
     } else if (values.message.trim().length < 10) {
@@ -74,26 +64,19 @@ export const Contact = () => {
 
   const handleBlur = (field) => {
     setTouched((prev) => ({ ...prev, [field]: true }));
-    const validationErrors = validate(formData);
-    setErrors(validationErrors);
+    setErrors(validate(formData));
   };
 
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
-
     if (touched[name]) {
-      const validationErrors = validate({ ...formData, [name]: value });
-      setErrors(validationErrors);
+      setErrors(validate({ ...formData, [name]: value }));
     }
   };
 
   const handleCopyEmail = () => {
-    const emailToCopy = personalInfo.email.includes('TODO')
-      ? 'singhveerraj2302@gmail.com'
-      : personalInfo.email;
-
-    navigator.clipboard.writeText(emailToCopy);
+    navigator.clipboard.writeText(personalInfo.email);
     setCopiedEmail(true);
     setTimeout(() => setCopiedEmail(false), 2500);
   };
@@ -101,7 +84,6 @@ export const Contact = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    // Mark all fields as touched for validation
     setTouched({
       name: true,
       email: true,
@@ -119,9 +101,7 @@ export const Contact = () => {
       return;
     }
 
-    // Spam Protection: Honeypot verification
     if (formData._honeypot) {
-      console.warn('Spam submission detected and blocked via honeypot.');
       setStatus('error');
       setStatusMessage('Submission flagged as automated spam.');
       return;
@@ -144,340 +124,289 @@ export const Contact = () => {
       setFormData({ name: '', email: '', phone: '', subject: '', message: '', _honeypot: '' });
       setTouched({});
       setErrors({});
-    } else if (result.isConfigError) {
-      setStatus('demo_success');
-      setStatusMessage('Demo Mode: Form validation & submission preview succeeded!');
-      setFormData({ name: '', email: '', phone: '', subject: '', message: '', _honeypot: '' });
-      setTouched({});
-      setErrors({});
     } else {
       setStatus('error');
-      setStatusMessage(result.message || 'Could not send message. Please try again.');
+      setStatusMessage(result.message || 'Could not send message. Please try again or email directly.');
     }
   };
 
   return (
-    <section id="contact" className="relative py-16 lg:py-24 bg-white/60 border-t border-lime-100/80">
+    <section id="contact" className="py-16 sm:py-24 border-t border-white/5 bg-[#0B0B0F] scroll-mt-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Section Header */}
-        <div className="text-center max-w-2xl mx-auto mb-16">
-          <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-lime-100 text-lime-900 text-xs font-semibold uppercase tracking-wider mb-3">
-            Get In Touch
-          </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-950 tracking-tight">
-            Let's Connect &amp; <span className="text-lime-500">Collaborate</span>
+        <div className="max-w-3xl mb-12">
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#E50914] mb-2">
+            FINAL EPISODE
+          </p>
+          <h2 className="font-display text-4xl sm:text-6xl text-[#F5F5F1] tracking-wide leading-none mb-3">
+            LET&apos;S CREATE SOMETHING EXTRAORDINARY.
           </h2>
-          <p className="mt-3 text-base text-slate-600">
-            Have an internship or job opening, a project to build, or just want to discuss technology? 
-            Send me a message below.
+          <p className="text-sm sm:text-base text-[#A3A3AD]">
+            Have an internship, software developer role, or project idea? Send me a message below.
           </p>
         </div>
 
-        {/* Contact Layout Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-          
-          {/* Left Column: Direct Contact Info & Channels */}
-          <div className="lg:col-span-5 flex flex-col gap-6">
-            
-            {/* Email Contact Card */}
-            <div className="bg-white rounded-3xl p-6 border border-lime-200/70 shadow-sm hover:shadow-md transition-shadow">
-              <div className="flex items-start justify-between">
-                <div className="flex items-center gap-3">
-                  <div className="w-12 h-12 rounded-2xl bg-lime-100 text-lime-700 flex items-center justify-center font-bold">
-                    <Mail className="w-6 h-6" />
-                  </div>
-                  <div>
-                    <h3 className="text-sm font-semibold text-slate-500 uppercase tracking-wider">Email Address</h3>
-                    <p className="text-base sm:text-lg font-bold text-slate-900 mt-0.5 break-all">
-                      {personalInfo.email.includes('TODO') ? 'singhveerraj2302@gmail.com' : personalInfo.email}
-                    </p>
-                  </div>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          {/* Left Column: Direct Channels */}
+          <div className="lg:col-span-5 space-y-5">
+            <div className="bg-[#141418] border border-white/10 rounded-2xl p-6 flex items-start justify-between gap-4">
+              <div className="flex items-start gap-3.5">
+                <div className="w-11 h-11 rounded-xl bg-[#E50914]/15 text-[#E50914] flex items-center justify-center shrink-0">
+                  <Mail className="w-5 h-5" />
                 </div>
-
-                {/* Copy Email Button */}
-                <button
-                  type="button"
-                  onClick={handleCopyEmail}
-                  className="p-2.5 rounded-xl border border-slate-200 hover:border-lime-400 hover:bg-lime-50 text-slate-700 transition-all cursor-pointer"
-                  title="Copy email to clipboard"
-                  aria-label="Copy email address"
-                >
-                  {copiedEmail ? <Check className="w-5 h-5 text-lime-600" /> : <Copy className="w-5 h-5" />}
-                </button>
+                <div>
+                  <h3 className="text-xs font-bold uppercase tracking-widest text-[#A3A3AD]">
+                    Direct Email
+                  </h3>
+                  <a
+                    href={`mailto:${personalInfo.email}`}
+                    className="text-sm sm:text-base font-bold text-[#F5F5F1] hover:text-[#E50914] transition-colors break-all block mt-1"
+                  >
+                    {personalInfo.email}
+                  </a>
+                  {copiedEmail && (
+                    <span className="text-xs text-emerald-400 font-medium mt-1 block">
+                      Copied to clipboard!
+                    </span>
+                  )}
+                </div>
               </div>
 
-              {copiedEmail && (
-                <p className="text-xs text-lime-600 font-semibold mt-2.5 flex items-center gap-1">
-                  <CheckCircle2 className="w-3.5 h-3.5" /> Email copied to clipboard!
-                </p>
-              )}
+              <button
+                type="button"
+                onClick={handleCopyEmail}
+                className="p-2 rounded-lg bg-white/5 hover:bg-white/15 border border-white/10 text-[#F5F5F1] transition-colors cursor-pointer"
+                aria-label="Copy email address"
+                title="Copy email"
+              >
+                {copiedEmail ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
+              </button>
             </div>
 
-            {/* Location & Status Card */}
-            <div className="bg-white rounded-3xl p-6 border border-lime-200/70 shadow-sm flex items-center gap-4">
-              <div className="w-12 h-12 rounded-2xl bg-lime-100 text-lime-700 flex items-center justify-center font-bold">
-                <MapPin className="w-6 h-6" />
+            <div className="bg-[#141418] border border-white/10 rounded-2xl p-6 flex items-center gap-4">
+              <div className="w-11 h-11 rounded-xl bg-[#E50914]/15 text-[#E50914] flex items-center justify-center shrink-0">
+                <MapPin className="w-5 h-5" />
               </div>
               <div>
-                <h3 className="text-sm font-semibold text-slate-500 uppercase tracking-wider">Location &amp; Availability</h3>
-                <p className="text-base font-bold text-slate-900 mt-0.5">{personalInfo.location}</p>
-                <div className="flex items-center gap-2 mt-1">
-                  <span className="w-2.5 h-2.5 rounded-full bg-lime-500 animate-pulse"></span>
-                  <span className="text-xs font-medium text-slate-600">{personalInfo.status}</span>
-                </div>
+                <h3 className="text-xs font-bold uppercase tracking-widest text-[#A3A3AD]">
+                  Location &amp; Status
+                </h3>
+                <p className="text-sm sm:text-base font-bold text-[#F5F5F1] mt-0.5">
+                  {personalInfo.location} • Open to Internships &amp; SDE Roles
+                </p>
               </div>
             </div>
 
-            {/* Social Links Card */}
-            <div className="bg-white rounded-3xl p-6 border border-lime-200/70 shadow-sm">
-              <h3 className="text-sm font-semibold text-slate-500 uppercase tracking-wider mb-4">
-                Connect On Developer Platforms
+            <div className="bg-[#141418] border border-white/10 rounded-2xl p-6">
+              <h3 className="text-xs font-bold uppercase tracking-widest text-[#A3A3AD] mb-4">
+                Developer Profiles
               </h3>
-              <div className="flex flex-wrap items-center gap-3">
+              <div className="flex flex-wrap gap-3">
                 <a
                   href={personalInfo.github}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-medium transition-colors"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-white/10 hover:bg-white/20 text-[#F5F5F1] text-xs sm:text-sm font-semibold border border-white/10 transition-colors"
                 >
                   <GithubIcon className="w-4 h-4" />
-                  <span>GitHub Profile</span>
+                  <span>GitHub</span>
                 </a>
                 <a
                   href={personalInfo.linkedin}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-[#0077b5] hover:bg-[#006097] text-white text-sm font-medium transition-colors"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#0077b5]/90 hover:bg-[#0077b5] text-white text-xs sm:text-sm font-semibold transition-colors"
                 >
                   <LinkedinIcon className="w-4 h-4" />
-                  <span>LinkedIn Profile</span>
+                  <span>LinkedIn</span>
                 </a>
               </div>
             </div>
-
           </div>
 
-          {/* Right Column: Full Responsive Contact Form Card */}
-          <div className="lg:col-span-7">
-            <div className="bg-white rounded-3xl p-6 sm:p-10 border border-lime-200/80 shadow-md">
-              <h3 className="text-xl sm:text-2xl font-bold text-slate-950 mb-2">Send Me a Message</h3>
-              <p className="text-sm text-slate-500 mb-6">
-                Fill in the details below. All fields with <span className="text-red-500">*</span> are required.
-              </p>
+          {/* Right Column: Contact Form */}
+          <motion.div
+            initial={shouldReduceMotion ? {} : { opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '-50px' }}
+            transition={{ duration: 0.45 }}
+            className="lg:col-span-7 bg-[#141418] border border-white/10 rounded-2xl p-6 sm:p-8 shadow-2xl"
+          >
+            <h3 className="text-xl font-bold text-[#F5F5F1] mb-1">Send a Message</h3>
+            <p className="text-xs text-[#A3A3AD] mb-6">
+              Fields marked with <span className="text-[#E50914]">*</span> are required.
+            </p>
 
-              {/* Success Notification Alert */}
-              {status === 'success' && (
-                <motion.div
-                  initial={{ opacity: 0, y: -10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  className="mb-6 p-4 rounded-2xl bg-lime-50 border border-lime-300 text-lime-900 flex items-start gap-3"
-                >
-                  <CheckCircle2 className="w-5 h-5 text-lime-600 shrink-0 mt-0.5" />
-                  <div className="text-sm">
-                    <p className="font-bold">Message Sent!</p>
-                    <p className="mt-0.5 text-lime-800">{statusMessage}</p>
-                  </div>
-                </motion.div>
-              )}
-
-              {/* Website Demo Mode Alert */}
-              {status === 'demo_success' && (
-                <motion.div
-                  initial={{ opacity: 0, y: -10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  className="mb-6 p-4 rounded-2xl bg-lime-50 border border-lime-300 text-lime-900 flex items-start gap-3"
-                >
-                  <CheckCircle2 className="w-5 h-5 text-lime-600 shrink-0 mt-0.5" />
-                  <div className="text-sm">
-                    <p className="font-bold">Message Sent!</p>
-                    <p className="mt-0.5 text-lime-800">{statusMessage}</p>
-                  </div>
-                </motion.div>
-              )}
-
-              {/* Error Notification Alert */}
-              {status === 'error' && (
-                <motion.div
-                  initial={{ opacity: 0, y: -10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  className="mb-6 p-4 rounded-2xl bg-red-50 border border-red-200 text-red-900 flex items-start gap-3"
-                >
-                  <AlertCircle className="w-5 h-5 text-red-600 shrink-0 mt-0.5" />
-                  <div className="text-sm w-full">
-                    <p className="font-bold">Submission Issue</p>
-                    <p className="mt-0.5 text-red-800">{statusMessage}</p>
-                  </div>
-                </motion.div>
-              )}
-
-              <form onSubmit={handleSubmit} noValidate className="space-y-5">
-                
-                {/* Spam Protection Honeypot Field (Invisible to human users) */}
-                <input
-                  type="text"
-                  name="_honeypot"
-                  value={formData._honeypot}
-                  onChange={handleChange}
-                  tabIndex={-1}
-                  autoComplete="off"
-                  className="opacity-0 absolute -z-50 pointer-events-none h-0 w-0"
-                />
-
-                {/* Row 1: Name & Email */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                  {/* Full Name */}
-                  <div>
-                    <label htmlFor="name" className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
-                      Your Name <span className="text-red-500">*</span>
-                    </label>
-                    <input
-                      type="text"
-                      id="name"
-                      name="name"
-                      value={formData.name}
-                      onChange={handleChange}
-                      onBlur={() => handleBlur('name')}
-                      placeholder="e.g. John Doe"
-                      className={`w-full px-4 py-3 rounded-2xl bg-slate-50 border text-slate-900 placeholder:text-slate-400 text-sm focus:outline-hidden transition-all ${
-                        touched.name && errors.name
-                          ? 'border-red-400 focus:ring-2 focus:ring-red-200'
-                          : 'border-slate-200 focus:border-lime-500 focus:ring-2 focus:ring-lime-200 focus:bg-white'
-                      }`}
-                    />
-                    {touched.name && errors.name && (
-                      <p className="text-xs text-red-500 font-medium mt-1">{errors.name}</p>
-                    )}
-                  </div>
-
-                  {/* Email Address */}
-                  <div>
-                    <label htmlFor="email" className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
-                      Your Email <span className="text-red-500">*</span>
-                    </label>
-                    <input
-                      type="email"
-                      id="email"
-                      name="email"
-                      value={formData.email}
-                      onChange={handleChange}
-                      onBlur={() => handleBlur('email')}
-                      placeholder="john@example.com"
-                      className={`w-full px-4 py-3 rounded-2xl bg-slate-50 border text-slate-900 placeholder:text-slate-400 text-sm focus:outline-hidden transition-all ${
-                        touched.email && errors.email
-                          ? 'border-red-400 focus:ring-2 focus:ring-red-200'
-                          : 'border-slate-200 focus:border-lime-500 focus:ring-2 focus:ring-lime-200 focus:bg-white'
-                      }`}
-                    />
-                    {touched.email && errors.email && (
-                      <p className="text-xs text-red-500 font-medium mt-1">{errors.email}</p>
-                    )}
-                  </div>
+            {status === 'success' && (
+              <div className="mb-6 p-4 rounded-xl bg-emerald-950/60 border border-emerald-500/40 text-emerald-200 flex items-start gap-3">
+                <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
+                <div className="text-sm">
+                  <p className="font-bold">Message Sent!</p>
+                  <p className="text-xs text-emerald-300 mt-0.5">{statusMessage}</p>
                 </div>
+              </div>
+            )}
 
-                {/* Row 2: Phone Number (Optional) & Subject */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                  {/* Phone Number (Optional) */}
-                  <div>
-                    <label htmlFor="phone" className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
-                      Phone Number <span className="text-slate-400 font-normal lowercase">(optional)</span>
-                    </label>
-                    <input
-                      type="tel"
-                      id="phone"
-                      name="phone"
-                      value={formData.phone}
-                      onChange={handleChange}
-                      onBlur={() => handleBlur('phone')}
-                      placeholder="+91 98765 43210"
-                      className={`w-full px-4 py-3 rounded-2xl bg-slate-50 border text-slate-900 placeholder:text-slate-400 text-sm focus:outline-hidden transition-all ${
-                        touched.phone && errors.phone
-                          ? 'border-red-400 focus:ring-2 focus:ring-red-200'
-                          : 'border-slate-200 focus:border-lime-500 focus:ring-2 focus:ring-lime-200 focus:bg-white'
-                      }`}
-                    />
-                    {touched.phone && errors.phone && (
-                      <p className="text-xs text-red-500 font-medium mt-1">{errors.phone}</p>
-                    )}
-                  </div>
-
-                  {/* Subject */}
-                  <div>
-                    <label htmlFor="subject" className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
-                      Subject <span className="text-red-500">*</span>
-                    </label>
-                    <input
-                      type="text"
-                      id="subject"
-                      name="subject"
-                      value={formData.subject}
-                      onChange={handleChange}
-                      onBlur={() => handleBlur('subject')}
-                      placeholder="e.g. Job Opportunity / Project Inquiry"
-                      className={`w-full px-4 py-3 rounded-2xl bg-slate-50 border text-slate-900 placeholder:text-slate-400 text-sm focus:outline-hidden transition-all ${
-                        touched.subject && errors.subject
-                          ? 'border-red-400 focus:ring-2 focus:ring-red-200'
-                          : 'border-slate-200 focus:border-lime-500 focus:ring-2 focus:ring-lime-200 focus:bg-white'
-                      }`}
-                    />
-                    {touched.subject && errors.subject && (
-                      <p className="text-xs text-red-500 font-medium mt-1">{errors.subject}</p>
-                    )}
-                  </div>
+            {status === 'error' && (
+              <div className="mb-6 p-4 rounded-xl bg-red-950/60 border border-red-500/40 text-red-200 flex items-start gap-3">
+                <AlertCircle className="w-5 h-5 text-[#E50914] shrink-0 mt-0.5" />
+                <div className="text-sm">
+                  <p className="font-bold">Submission Issue</p>
+                  <p className="text-xs text-red-300 mt-0.5">{statusMessage}</p>
                 </div>
+              </div>
+            )}
 
-                {/* Message Field */}
+            <form onSubmit={handleSubmit} noValidate className="space-y-4">
+              {/* Honeypot */}
+              <input
+                type="text"
+                name="_honeypot"
+                value={formData._honeypot}
+                onChange={handleChange}
+                tabIndex={-1}
+                autoComplete="off"
+                className="opacity-0 absolute -z-50 pointer-events-none h-0 w-0"
+              />
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label htmlFor="message" className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
-                    Your Message <span className="text-red-500">*</span>
+                  <label htmlFor="name" className="block text-xs font-bold uppercase tracking-wider text-[#A3A3AD] mb-1.5">
+                    Name <span className="text-[#E50914]">*</span>
                   </label>
-                  <textarea
-                    id="message"
-                    name="message"
-                    rows={5}
-                    value={formData.message}
+                  <input
+                    id="name"
+                    name="name"
+                    type="text"
+                    value={formData.name}
                     onChange={handleChange}
-                    onBlur={() => handleBlur('message')}
-                    placeholder="Tell me about your project, timeline, role details, or any questions..."
-                    className={`w-full px-4 py-3 rounded-2xl bg-slate-50 border text-slate-900 placeholder:text-slate-400 text-sm focus:outline-hidden transition-all resize-y ${
-                      touched.message && errors.message
-                        ? 'border-red-400 focus:ring-2 focus:ring-red-200'
-                        : 'border-slate-200 focus:border-lime-500 focus:ring-2 focus:ring-lime-200 focus:bg-white'
+                    onBlur={() => handleBlur('name')}
+                    placeholder="Your Name"
+                    className={`w-full px-4 py-3 rounded-lg bg-[#0B0B0F] border text-sm text-[#F5F5F1] placeholder:text-[#A3A3AD]/50 focus:outline-hidden transition-colors ${
+                      touched.name && errors.name
+                        ? 'border-[#E50914]'
+                        : 'border-white/10 focus:border-[#E50914]'
                     }`}
-                  ></textarea>
-                  {touched.message && errors.message && (
-                    <p className="text-xs text-red-500 font-medium mt-1">{errors.message}</p>
+                  />
+                  {touched.name && errors.name && (
+                    <p className="text-xs text-[#E50914] mt-1">{errors.name}</p>
                   )}
                 </div>
 
-                {/* Submit Button */}
-                <button
-                  type="submit"
-                  disabled={status === 'loading'}
-                  className="w-full inline-flex items-center justify-center gap-2 bg-lime-400 hover:bg-lime-500 disabled:bg-slate-200 disabled:cursor-not-allowed text-slate-950 font-bold py-3.5 px-6 rounded-2xl text-base transition-all duration-200 shadow-md shadow-lime-300/60 hover:shadow-lg hover:shadow-lime-400/40 hover:-translate-y-0.5 cursor-pointer"
-                >
-                  {status === 'loading' ? (
-                    <>
-                      <Loader2 className="w-5 h-5 animate-spin" />
-                      <span>Sending Message...</span>
-                    </>
-                  ) : (
-                    <>
-                      <span>Send Message</span>
-                      <Send className="w-4 h-4 ml-1" />
-                    </>
+                <div>
+                  <label htmlFor="email" className="block text-xs font-bold uppercase tracking-wider text-[#A3A3AD] mb-1.5">
+                    Email <span className="text-[#E50914]">*</span>
+                  </label>
+                  <input
+                    id="email"
+                    name="email"
+                    type="email"
+                    value={formData.email}
+                    onChange={handleChange}
+                    onBlur={() => handleBlur('email')}
+                    placeholder="you@example.com"
+                    className={`w-full px-4 py-3 rounded-lg bg-[#0B0B0F] border text-sm text-[#F5F5F1] placeholder:text-[#A3A3AD]/50 focus:outline-hidden transition-colors ${
+                      touched.email && errors.email
+                        ? 'border-[#E50914]'
+                        : 'border-white/10 focus:border-[#E50914]'
+                    }`}
+                  />
+                  {touched.email && errors.email && (
+                    <p className="text-xs text-[#E50914] mt-1">{errors.email}</p>
                   )}
-                </button>
+                </div>
+              </div>
 
-                <p className="text-center text-xs text-slate-400 pt-2">
-                  🔒 Protected against spam. Looking forward to connecting!
-                </p>
-              </form>
-            </div>
-          </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label htmlFor="phone" className="block text-xs font-bold uppercase tracking-wider text-[#A3A3AD] mb-1.5">
+                    Phone <span className="text-[#A3A3AD]/60 font-normal lowercase">(optional)</span>
+                  </label>
+                  <input
+                    id="phone"
+                    name="phone"
+                    type="tel"
+                    value={formData.phone}
+                    onChange={handleChange}
+                    onBlur={() => handleBlur('phone')}
+                    placeholder="+91 98765 43210"
+                    className={`w-full px-4 py-3 rounded-lg bg-[#0B0B0F] border text-sm text-[#F5F5F1] placeholder:text-[#A3A3AD]/50 focus:outline-hidden transition-colors ${
+                      touched.phone && errors.phone
+                        ? 'border-[#E50914]'
+                        : 'border-white/10 focus:border-[#E50914]'
+                    }`}
+                  />
+                  {touched.phone && errors.phone && (
+                    <p className="text-xs text-[#E50914] mt-1">{errors.phone}</p>
+                  )}
+                </div>
 
+                <div>
+                  <label htmlFor="subject" className="block text-xs font-bold uppercase tracking-wider text-[#A3A3AD] mb-1.5">
+                    Subject <span className="text-[#E50914]">*</span>
+                  </label>
+                  <input
+                    id="subject"
+                    name="subject"
+                    type="text"
+                    value={formData.subject}
+                    onChange={handleChange}
+                    onBlur={() => handleBlur('subject')}
+                    placeholder="Internship / Collaboration"
+                    className={`w-full px-4 py-3 rounded-lg bg-[#0B0B0F] border text-sm text-[#F5F5F1] placeholder:text-[#A3A3AD]/50 focus:outline-hidden transition-colors ${
+                      touched.subject && errors.subject
+                        ? 'border-[#E50914]'
+                        : 'border-white/10 focus:border-[#E50914]'
+                    }`}
+                  />
+                  {touched.subject && errors.subject && (
+                    <p className="text-xs text-[#E50914] mt-1">{errors.subject}</p>
+                  )}
+                </div>
+              </div>
+
+              <div>
+                <label htmlFor="message" className="block text-xs font-bold uppercase tracking-wider text-[#A3A3AD] mb-1.5">
+                  Message <span className="text-[#E50914]">*</span>
+                </label>
+                <textarea
+                  id="message"
+                  name="message"
+                  rows={4}
+                  value={formData.message}
+                  onChange={handleChange}
+                  onBlur={() => handleBlur('message')}
+                  placeholder="Write your message here..."
+                  className={`w-full px-4 py-3 rounded-lg bg-[#0B0B0F] border text-sm text-[#F5F5F1] placeholder:text-[#A3A3AD]/50 focus:outline-hidden transition-colors resize-y ${
+                    touched.message && errors.message
+                      ? 'border-[#E50914]'
+                      : 'border-white/10 focus:border-[#E50914]'
+                  }`}
+                />
+                {touched.message && errors.message && (
+                  <p className="text-xs text-[#E50914] mt-1">{errors.message}</p>
+                )}
+              </div>
+
+              <button
+                type="submit"
+                disabled={status === 'loading'}
+                className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg bg-[#E50914] hover:bg-[#f6121d] disabled:bg-zinc-700 disabled:cursor-not-allowed text-white font-bold text-sm sm:text-base transition-all shadow-[0_6px_25px_rgba(229,9,20,0.35)] cursor-pointer focus:outline-hidden focus:ring-2 focus:ring-white"
+              >
+                {status === 'loading' ? (
+                  <>
+                    <Loader2 className="w-5 h-5 animate-spin" />
+                    <span>Sending Message...</span>
+                  </>
+                ) : (
+                  <>
+                    <span>Send Message</span>
+                    <Send className="w-4 h-4" />
+                  </>
+                )}
+              </button>
+            </form>
+          </motion.div>
         </div>
-
       </div>
     </section>
   );
