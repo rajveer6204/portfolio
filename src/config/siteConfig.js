@@ -98,7 +98,7 @@ export const siteConfig = {
       description: "My first web project built using HTML and CSS only to learn layout, structure, and styling fundamentals.",
       tech: ["HTML", "CSS"],
       liveUrl: null,
-      githubUrl: "https://github.com/rajveer6204",
+      githubUrl: "https://github.com/rajveer6204/PROJECT",
       category: "Frontend",
       badge: "HTML & CSS",
       accentColor: "#ea580c"

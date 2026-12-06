@@ -237,7 +237,7 @@ export const ProjectsSection = () => {
             <div className="flex items-center justify-between pt-2 border-t border-slate-100 text-xs font-semibold">
               <span className="text-slate-500 text-[11px]">Static Web</span>
               <a
-                href="https://github.com/rajveer6204"
+                href="https://github.com/rajveer6204/PROJECT"
                 target="_blank"
                 rel="noreferrer"
                 className="inline-flex items-center gap-1 text-slate-800 hover:text-orange-600"
