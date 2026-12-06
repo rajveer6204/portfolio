@@ -1,49 +1,88 @@
-import { supabase, isSupabaseConfigured } from '../lib/supabase';
-
-export const submitInquiry = async ({ name, email, phone, subject, message }) => {
-  if (!isSupabaseConfigured() || !supabase) {
-    return {
-      success: false,
-      isConfigError: true,
-      message: 'Supabase environment variables are not configured.'
-    };
+const parseApiResponse = async (response) => {
+  const contentType = response.headers.get('content-type') || '';
+  if (!contentType.includes('application/json')) {
+    throw new Error(
+      'Contact API route is unreachable. On local machines run with "vercel dev", or test on your Vercel deployment.'
+    );
   }
+  const data = await response.json();
+  if (!response.ok || !data.success) {
+    const err = new Error(data.message || 'Request failed.');
+    err.retryAfter = data.retryAfter;
+    err.expired = data.expired;
+    err.locked = data.locked;
+    throw err;
+  }
+  return data;
+};
 
+export const sendVerificationOtp = async ({
+  name,
+  email,
+  phone,
+  subject,
+  message,
+  turnstileToken,
+  _honeypot
+}) => {
   try {
-    const { error } = await supabase
-      .from('inquiries')
-      .insert([
-        {
-          name: name.trim(),
-          email: email.trim(),
-          phone: phone && phone.trim() ? phone.trim() : null,
-          subject: subject.trim(),
-          message: message.trim(),
-          status: 'new'
-        }
-      ]);
+    const response = await fetch('/api/send-otp', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        name,
+        email,
+        phone,
+        subject,
+        message,
+        turnstileToken,
+        _honeypot
+      })
+    });
 
-    if (error) {
-      const isPermissionDenied =
-        error.code === '42501' || error.message?.includes('permission denied');
-      return {
-        success: false,
-        isConfigError: false,
-        message: isPermissionDenied
-          ? 'Permission needed in Supabase: run GRANT USAGE ON SCHEMA public TO anon, authenticated; and GRANT INSERT ON TABLE inquiries TO anon, authenticated; in your SQL Editor.'
-          : error.message || 'Failed to save inquiry.'
-      };
-    }
-
-    return {
-      success: true,
-      message: "Thank you for reaching out. Your message has been received and I'll get back to you shortly."
-    };
+    const data = await parseApiResponse(response);
+    return { success: true, ...data };
   } catch (err) {
     return {
       success: false,
-      isConfigError: false,
-      message: err.message || 'Unexpected network error.'
+      retryAfter: err.retryAfter,
+      message: err.message || 'Failed to send verification code.'
+    };
+  }
+};
+
+export const verifyOtpAndSubmit = async ({
+  name,
+  email,
+  phone,
+  subject,
+  message,
+  otp,
+  _honeypot
+}) => {
+  try {
+    const response = await fetch('/api/verify-and-submit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        name,
+        email,
+        phone,
+        subject,
+        message,
+        otp,
+        _honeypot
+      })
+    });
+
+    const data = await parseApiResponse(response);
+    return { success: true, ...data };
+  } catch (err) {
+    return {
+      success: false,
+      expired: err.expired,
+      locked: err.locked,
+      message: err.message || 'Verification failed. Please check your OTP.'
     };
   }
 };
