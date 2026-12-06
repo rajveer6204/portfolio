@@ -103,7 +103,7 @@ export const siteConfig = {
       id: "ce-projects",
       tag: "ORIGINALS",
       title: "PROJECT SHOWCASE",
-      description: "TaskTribe, Job Portal, Sky Vault & more.",
+      description: "NearNest, Sky Vault, Amazon Clone & Portfolio.",
       targetId: "projects",
       progress: 95,
       accent: "from-emerald-900/60 to-zinc-900"
@@ -144,18 +144,18 @@ export const siteConfig = {
       glow: "border-purple-500/30 hover:border-purple-500/70"
     },
     {
-      badge: "FULL STACK",
-      title: "Built TaskTribe & Job Portal",
-      period: "MERN Stack",
-      detail: "Engineered full-stack web applications using React, Node.js, Express.js, MongoDB, Mongoose, and JWT.",
-      glow: "border-sky-500/30 hover:border-sky-500/70"
+      badge: "ANDROID APP",
+      title: "Built NearNest Community App",
+      period: "Kotlin & Compose",
+      detail: "Designed and built NearNest ('Need It. Get It Nearby.') using Kotlin, Jetpack Compose, Android, and Firebase.",
+      glow: "border-emerald-500/30 hover:border-emerald-500/70"
     },
     {
-      badge: "CLOUD",
-      title: "Deployed Sky Vault Cloud Storage",
+      badge: "CLOUD STORAGE",
+      title: "Deployed Sky Vault & Portfolio",
       period: "Live on Vercel",
-      detail: "Built and deployed a cloud file storage web application with authentication and file management.",
-      glow: "border-emerald-500/30 hover:border-emerald-500/70"
+      detail: "Built and deployed Sky Vault cloud file storage and this full-stack Developer Portfolio connected to Supabase.",
+      glow: "border-sky-500/30 hover:border-sky-500/70"
     }
   ],
 
@@ -216,84 +216,84 @@ export const siteConfig = {
 
   projects: [
     {
-      id: "tasktribe",
+      id: "nearnest",
       rank: "01",
       featured: true,
-      title: "TaskTribe",
-      tagline: "Full-Stack Team & Task Collaboration App",
-      category: "MERN Stack",
+      title: "NearNest",
+      tagline: "Need It. Get It Nearby.",
+      category: "Android App",
       badge: "TOP PICK #1",
       description:
-        "A full-stack task and team management web application built with React, Tailwind CSS, Axios, Node.js, Express.js, MongoDB, Mongoose, and JWT authentication.",
+        "A community-based Android application designed to connect people within nearby residential communities, hostels, apartments, and campuses for nearby essentials, sharing, and local convenience.",
       highlights: [
-        "Secure user authentication and protected routes using JSON Web Tokens (JWT).",
-        "RESTful API backend powered by Node.js, Express.js, and Mongoose schemas in MongoDB.",
-        "Responsive React + Tailwind CSS frontend communicating via Axios."
+        "Built with native Kotlin and modern declarative UI using Jetpack Compose.",
+        "Integrated Firebase services for real-time community data and workflows.",
+        "Focused on hyper-local sharing and everyday convenience."
       ],
-      tech: ["React", "Tailwind CSS", "Axios", "Node.js", "Express.js", "MongoDB", "Mongoose", "JWT"],
-      liveUrl: null,
+      tech: ["Kotlin", "Jetpack Compose", "Android", "Firebase"],
+      liveUrl: "https://nearnest-website.vercel.app/",
       githubUrl: "https://github.com/rajveer6204",
-      posterGradient: "from-red-950 via-purple-950/60 to-[#0d0d12]",
-      accentHex: "#E50914"
-    },
-    {
-      id: "job-portal",
-      rank: "02",
-      featured: true,
-      title: "Job Portal",
-      tagline: "Full-Stack Career & Recruitment Platform",
-      category: "Full Stack Web",
-      badge: "TOP PICK #2",
-      description:
-        "A major full-stack development project enabling job seekers and recruiters to browse listings, manage applications, and interact through structured backend APIs.",
-      highlights: [
-        "End-to-end full-stack architecture connecting React frontend views to backend REST APIs.",
-        "Database-backed job listings and user workflows.",
-        "Responsive layout designed for desktop and mobile browsing."
-      ],
-      tech: ["React", "Node.js", "Express.js", "MongoDB", "REST APIs"],
-      liveUrl: null,
-      githubUrl: "https://github.com/rajveer6204",
-      posterGradient: "from-purple-950 via-indigo-950/60 to-[#0d0d12]",
-      accentHex: "#8B5CF6"
+      posterGradient: "from-emerald-950 via-teal-950/60 to-[#0d0d12]",
+      accentHex: "#10B981"
     },
     {
       id: "sky-vault",
-      rank: "03",
+      rank: "02",
       featured: true,
       title: "Sky Vault",
-      tagline: "Secure Mini Cloud File Storage System",
+      tagline: "A Secure Mini Cloud File Storage System.",
       category: "Cloud Web App",
-      badge: "TOP PICK #3",
+      badge: "TOP PICK #2",
       description:
-        "A cloud-based mini file storage application focused on secure authentication, cloud file uploads, and clean file management.",
+        "A cloud-based mini file storage application focused on secure authentication, cloud file storage, and clean file management.",
       highlights: [
-        "Authenticated user access and cloud storage management.",
-        "Clean web interface deployed live on Vercel.",
-        "Built to practice secure cloud storage workflows."
+        "Implemented secure authentication and storage workflows using Firebase and Supabase.",
+        "Clean web interface for uploading, organizing, and managing files.",
+        "Deployed live on Vercel for fast global access."
       ],
-      tech: ["React", "Supabase", "HTML", "CSS", "JavaScript"],
+      tech: ["Firebase", "Supabase", "React", "Web"],
       liveUrl: "https://sky-vault-three.vercel.app/",
       githubUrl: "https://github.com/rajveer6204",
       posterGradient: "from-sky-950 via-slate-900 to-[#0d0d12]",
       accentHex: "#38BDF8"
     },
     {
-      id: "personal-portfolio",
+      id: "developer-portfolio",
+      rank: "03",
+      featured: true,
+      title: "Developer Portfolio",
+      tagline: "My Personal Developer Portfolio Website.",
+      category: "Full Stack Web",
+      badge: "TOP PICK #3",
+      description:
+        "My personal Netflix-inspired developer portfolio built with React, Vite, Tailwind CSS, Framer Motion, and a live Supabase PostgreSQL contact backend.",
+      highlights: [
+        "Cinematic opening intro, profile selector, Skill Universe, and Season/Episode journey.",
+        "Responsive across desktop, tablet, and mobile with reduced-motion support.",
+        "Live Supabase PostgreSQL contact form integration with validation."
+      ],
+      tech: ["React", "Vite", "Tailwind CSS", "Framer Motion", "Supabase"],
+      liveUrl: "https://rajveerportfoliocom.vercel.app/",
+      githubUrl: "https://github.com/rajveer6204/portfolio",
+      posterGradient: "from-red-950 via-purple-950/60 to-[#0d0d12]",
+      accentHex: "#E50914"
+    },
+    {
+      id: "amazon-clone",
       rank: "04",
       featured: false,
-      title: "Personal Web Portfolio",
-      tagline: "Frontend Web Development Foundations",
+      title: "Amazon Clone",
+      tagline: "Frontend Amazon-Inspired Shopping Website.",
       category: "Frontend",
       badge: "FOUNDATIONS",
       description:
-        "A personal frontend web project built using HTML, CSS, and JavaScript to showcase my early web development journey, layouts, and interactive UI practice.",
+        "A frontend Amazon-inspired shopping website created to practice HTML, CSS, and JavaScript—featuring multi-tier navigation, product category grids, and responsive layout.",
       highlights: [
-        "Crafted with core HTML, CSS, and JavaScript fundamentals.",
-        "Evolved into this Netflix-inspired React + Vite + Supabase portfolio."
+        "Built from scratch to master HTML5, CSS3 Flexbox/Grid, and frontend layout structure.",
+        "Deployed live on Render alongside source code on GitHub."
       ],
       tech: ["HTML", "CSS", "JavaScript"],
-      liveUrl: "https://rajveerportfoliocom.vercel.app/",
+      liveUrl: "https://amazon-clone-rajveer.onrender.com",
       githubUrl: "https://github.com/rajveer6204/PROJECT",
       posterGradient: "from-amber-950 via-zinc-900 to-[#0d0d12]",
       accentHex: "#F59E0B"
@@ -353,7 +353,7 @@ export const siteConfig = {
           title: "Building Real-World Projects",
           period: "2025 – 2026",
           description:
-            "Built TaskTribe (MERN + JWT), Job Portal, Sky Vault (Cloud Storage), and this full-stack Portfolio."
+            "Built NearNest (Kotlin & Jetpack Compose Android app), Sky Vault (Cloud Storage), Amazon Clone, and this full-stack Developer Portfolio."
         },
         {
           ep: "E02",

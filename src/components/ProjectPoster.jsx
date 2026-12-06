@@ -1,17 +1,17 @@
 import React from 'react';
-import { Layers, Briefcase, Cloud, Code2 } from 'lucide-react';
+import { Smartphone, Cloud, Film, ShoppingCart } from 'lucide-react';
 
 export const ProjectPoster = ({ project }) => {
   const renderIcon = () => {
     switch (project.id) {
-      case 'tasktribe':
-        return <Layers className="w-10 h-10 text-[#E50914]" />;
-      case 'job-portal':
-        return <Briefcase className="w-10 h-10 text-purple-400" />;
+      case 'nearnest':
+        return <Smartphone className="w-10 h-10 text-emerald-400" />;
       case 'sky-vault':
         return <Cloud className="w-10 h-10 text-sky-400" />;
+      case 'developer-portfolio':
+        return <Film className="w-10 h-10 text-[#E50914]" />;
       default:
-        return <Code2 className="w-10 h-10 text-amber-400" />;
+        return <ShoppingCart className="w-10 h-10 text-amber-400" />;
     }
   };
 

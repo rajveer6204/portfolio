@@ -10,7 +10,7 @@ export const ProjectsSection = ({ onSelectProject }) => {
   const { projects } = siteConfig;
   const [selectedCategory, setSelectedCategory] = useState('All');
 
-  const categories = ['All', 'MERN Stack', 'Full Stack Web', 'Cloud Web App', 'Frontend'];
+  const categories = ['All', 'Android App', 'Cloud Web App', 'Full Stack Web', 'Frontend'];
 
   const filtered =
     selectedCategory === 'All'
