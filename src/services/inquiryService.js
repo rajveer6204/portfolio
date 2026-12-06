@@ -37,7 +37,7 @@ export const submitInquiry = async ({ name, email, phone, subject, message }) =>
 
     return {
       success: true,
-      message: 'Your message has been saved! I will get back to you shortly.'
+      message: "Thank you for reaching out. Your message has been received and I'll get back to you shortly."
     };
   } catch (err) {
     return {
