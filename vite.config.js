@@ -8,8 +8,6 @@ export default defineConfig({
     react(),
     tailwindcss(),
   ],
-  // Expose both VITE_ and NEXT_PUBLIC_ prefixes so both formats work seamlessly
-  envPrefix: ['VITE_', 'NEXT_PUBLIC_'],
   build: {
     // Adjust chunk size warning limit so Vercel and local builds produce 0 warnings
     chunkSizeWarningLimit: 1600,

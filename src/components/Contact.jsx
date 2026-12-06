@@ -1,14 +1,11 @@
 import React, { useState } from 'react';
 import { siteConfig } from '../config/siteConfig';
-import { submitInquiry } from '../services/inquiryService';
-import { isSupabaseConfigured } from '../lib/supabaseClient';
-import { Mail, MapPin, Send, CheckCircle2, AlertCircle, Copy, Check, Loader2, Database, Sparkles } from 'lucide-react';
+import { Mail, MapPin, Send, CheckCircle2, AlertCircle, Copy, Check, Loader2, Sparkles } from 'lucide-react';
 import { GithubIcon, LinkedinIcon } from './SocialIcons';
 import { motion } from 'framer-motion';
 
 export const Contact = () => {
-  const { personalInfo } = siteConfig;
-  const isBackendConnected = isSupabaseConfigured();
+  const { personalInfo, contactForm } = siteConfig;
 
   // Form Field States
   const [formData, setFormData] = useState({
@@ -147,32 +144,56 @@ export const Contact = () => {
     setStatus('loading');
     setStatusMessage('');
 
-    // Execute submission through the Supabase service layer
-    const result = await submitInquiry({
-      name: formData.name,
-      email: formData.email,
-      phone: formData.phone,
-      subject: formData.subject,
-      message: formData.message
-    });
+    const formspreeId = contactForm?.formspreeId;
+    const isFormspreeConfigured =
+      formspreeId &&
+      !formspreeId.includes('TODO') &&
+      formspreeId.trim().length > 3;
 
-    if (result.success) {
-      setStatus('success');
-      setStatusMessage('Your inquiry has been successfully saved to the Supabase database! I will get back to you shortly.');
-      setFormData({ name: '', email: '', phone: '', subject: '', message: '', _honeypot: '' });
-      setTouched({});
-      setErrors({});
-    } else if (result.isConfigError) {
-      // Website Demo Mode when Supabase env vars are not connected on this host
-      setStatus('demo_success');
-      setStatusMessage('Demo Mode: Form validation & submission preview succeeded! (Not sent to Supabase because environment variables are not configured on this host).');
-      setFormData({ name: '', email: '', phone: '', subject: '', message: '', _honeypot: '' });
-      setTouched({});
-      setErrors({});
+    if (isFormspreeConfigured) {
+      try {
+        const endpoint = formspreeId.startsWith('http')
+          ? formspreeId
+          : `https://formspree.io/f/${formspreeId}`;
+
+        const response = await fetch(endpoint, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json'
+          },
+          body: JSON.stringify({
+            name: formData.name.trim(),
+            email: formData.email.trim(),
+            phone: formData.phone ? formData.phone.trim() : 'Not provided',
+            subject: formData.subject.trim(),
+            message: formData.message.trim()
+          })
+        });
+
+        if (response.ok) {
+          setStatus('success');
+          setStatusMessage('Your message has been sent! I will get back to you shortly.');
+          setFormData({ name: '', email: '', phone: '', subject: '', message: '', _honeypot: '' });
+          setTouched({});
+          setErrors({});
+        } else {
+          const data = await response.json().catch(() => ({}));
+          throw new Error(data.error || 'Failed to send message.');
+        }
+      } catch (err) {
+        setStatus('error');
+        setStatusMessage(err.message || 'Could not send message. Please try again or email directly.');
+      }
     } else {
-      // Database error or network failure
-      setStatus('error');
-      setStatusMessage(result.message || 'Failed to submit inquiry to the database.');
+      // Website Demo Mode
+      setTimeout(() => {
+        setStatus('demo_success');
+        setStatusMessage('Demo Mode: Form validation & submission preview succeeded!');
+        setFormData({ name: '', email: '', phone: '', subject: '', message: '', _honeypot: '' });
+        setTouched({});
+        setErrors({});
+      }, 700);
     }
   };
 
@@ -276,21 +297,16 @@ export const Contact = () => {
               </div>
             </div>
 
-            {/* Supabase Status Indicator Box */}
+            {/* Quick Response Note */}
             <div className="p-4 rounded-2xl bg-lime-50/90 border border-lime-200 text-xs text-slate-700 leading-relaxed">
               <div className="flex items-center gap-2 mb-1.5">
-                <Database className="w-4 h-4 text-lime-700" />
+                <Sparkles className="w-4 h-4 text-lime-700" />
                 <span className="font-bold text-lime-950">
-                  Contact Form Mode:
-                </span>
-                <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${isBackendConnected ? 'bg-lime-200 text-lime-900' : 'bg-lime-100 text-lime-800 border border-lime-300'}`}>
-                  {isBackendConnected ? 'Supabase Connected' : 'Website Demo Mode'}
+                  Open to Opportunities
                 </span>
               </div>
               <p className="text-slate-600">
-                {isBackendConnected 
-                  ? 'All contact form inquiries are saved directly into your Supabase PostgreSQL database.'
-                  : 'Interactive demo mode is active on this site. Click "Fill Demo" to test the form, or connect Supabase env variables for live storage.'}
+                Looking for Software Developer / Full Stack internships and full-time roles. Feel free to use "Fill Demo" to test the contact form!
               </p>
             </div>
 
@@ -356,25 +372,6 @@ export const Contact = () => {
                   <div className="text-sm w-full">
                     <p className="font-bold">Submission Issue</p>
                     <p className="mt-0.5 text-red-800">{statusMessage}</p>
-                    {statusMessage.includes('GRANT') && (
-                      <div className="mt-2.5 p-3 bg-red-100/80 rounded-xl text-xs font-mono border border-red-200">
-                        <p className="font-semibold text-red-950 font-sans mb-1">
-                          Run this query in your Supabase SQL Editor:
-                        </p>
-                        <code className="text-red-900 font-bold block select-all">
-                          GRANT ALL ON TABLE inquiries TO anon, authenticated;<br />
-                          GRANT USAGE ON SCHEMA public TO anon, authenticated;
-                        </code>
-                        <a
-                          href="https://supabase.com/dashboard/project/amiiezgmgopvvueqzxej/sql/new"
-                          target="_blank"
-                          rel="noreferrer"
-                          className="inline-block mt-2 font-sans font-bold text-red-700 underline hover:text-red-950"
-                        >
-                          👉 Click here to open your Supabase SQL Editor
-                        </a>
-                      </div>
-                    )}
                   </div>
                 </motion.div>
               )}
@@ -527,7 +524,7 @@ export const Contact = () => {
                   {status === 'loading' ? (
                     <>
                       <Loader2 className="w-5 h-5 animate-spin" />
-                      <span>Saving to Supabase Database...</span>
+                      <span>Sending Message...</span>
                     </>
                   ) : (
                     <>
@@ -538,7 +535,7 @@ export const Contact = () => {
                 </button>
 
                 <p className="text-center text-xs text-slate-400 pt-2">
-                  🔒 Direct integration with your Supabase PostgreSQL database.
+                  🔒 Protected against spam. Looking forward to connecting!
                 </p>
               </form>
             </div>
