@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { siteConfig } from '../config/siteConfig';
 import { submitInquiry } from '../services/inquiryService';
 import { isSupabaseConfigured } from '../lib/supabaseClient';
-import { Mail, MapPin, Send, CheckCircle2, AlertCircle, Copy, Check, Loader2, Database } from 'lucide-react';
+import { Mail, MapPin, Send, CheckCircle2, AlertCircle, Copy, Check, Loader2, Database, Sparkles } from 'lucide-react';
 import { GithubIcon, LinkedinIcon } from './SocialIcons';
 import { motion } from 'framer-motion';
 
@@ -100,6 +100,21 @@ export const Contact = () => {
     setTimeout(() => setCopiedEmail(false), 2500);
   };
 
+  const handleFillDemo = () => {
+    setFormData({
+      name: 'Alex Sharma',
+      email: 'alex.sharma@example.com',
+      phone: '+91 98765 43210',
+      subject: 'Software Developer Internship Opportunity',
+      message: 'Hi Rajveer, I explored NearNest and Sky Vault on your portfolio. We would love to connect with you about an upcoming developer opportunity!',
+      _honeypot: ''
+    });
+    setErrors({});
+    setTouched({});
+    setStatus('idle');
+    setStatusMessage('');
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
 
@@ -148,9 +163,12 @@ export const Contact = () => {
       setTouched({});
       setErrors({});
     } else if (result.isConfigError) {
-      // Supabase is ready in code, but keys need to be added to .env
-      setStatus('config_notice');
-      setStatusMessage(result.message);
+      // Website Demo Mode when Supabase env vars are not connected on this host
+      setStatus('demo_success');
+      setStatusMessage('Demo Mode: Form validation & submission preview succeeded! (Not sent to Supabase because environment variables are not configured on this host).');
+      setFormData({ name: '', email: '', phone: '', subject: '', message: '', _honeypot: '' });
+      setTouched({});
+      setErrors({});
     } else {
       // Database error or network failure
       setStatus('error');
@@ -263,16 +281,16 @@ export const Contact = () => {
               <div className="flex items-center gap-2 mb-1.5">
                 <Database className="w-4 h-4 text-lime-700" />
                 <span className="font-bold text-lime-950">
-                  Supabase Status (rajveer-portfolio):
+                  Contact Form Mode:
                 </span>
-                <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${isBackendConnected ? 'bg-lime-200 text-lime-900' : 'bg-amber-100 text-amber-800'}`}>
-                  {isBackendConnected ? 'Connected' : 'Waiting for .env'}
+                <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${isBackendConnected ? 'bg-lime-200 text-lime-900' : 'bg-lime-100 text-lime-800 border border-lime-300'}`}>
+                  {isBackendConnected ? 'Supabase Connected' : 'Website Demo Mode'}
                 </span>
               </div>
               <p className="text-slate-600">
                 {isBackendConnected 
-                  ? 'All contact form inquiries will be inserted directly into your Supabase PostgreSQL database.'
-                  : 'Client library and service architecture are configured. Add your VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY to .env to complete connection.'}
+                  ? 'All contact form inquiries are saved directly into your Supabase PostgreSQL database.'
+                  : 'Interactive demo mode is active on this site. Click "Fill Demo" to test the form, or connect Supabase env variables for live storage.'}
               </p>
             </div>
 
@@ -281,7 +299,18 @@ export const Contact = () => {
           {/* Right Column: Full Responsive Contact Form Card */}
           <div className="lg:col-span-7">
             <div className="bg-white rounded-3xl p-6 sm:p-10 border border-lime-200/80 shadow-md">
-              <h3 className="text-xl sm:text-2xl font-bold text-slate-950 mb-2">Send Me a Message</h3>
+              <div className="flex flex-wrap items-center justify-between gap-3 mb-2">
+                <h3 className="text-xl sm:text-2xl font-bold text-slate-950">Send Me a Message</h3>
+                <button
+                  type="button"
+                  onClick={handleFillDemo}
+                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-lime-100 hover:bg-lime-200 text-lime-900 text-xs font-semibold border border-lime-300 transition-colors cursor-pointer"
+                  title="Auto-fill with sample demo data"
+                >
+                  <Sparkles className="w-3.5 h-3.5 text-lime-700" />
+                  <span>Fill Demo</span>
+                </button>
+              </div>
               <p className="text-sm text-slate-500 mb-6">
                 Fill in the details below. All fields with <span className="text-red-500">*</span> are required.
               </p>
@@ -301,20 +330,17 @@ export const Contact = () => {
                 </motion.div>
               )}
 
-              {/* Configuration Notice Alert (Helpful developer guidance for beginners) */}
-              {status === 'config_notice' && (
+              {/* Website Demo Mode Alert */}
+              {status === 'demo_success' && (
                 <motion.div
                   initial={{ opacity: 0, y: -10 }}
                   animate={{ opacity: 1, y: 0 }}
-                  className="mb-6 p-4 rounded-2xl bg-amber-50 border border-amber-300 text-amber-950 flex items-start gap-3"
+                  className="mb-6 p-4 rounded-2xl bg-lime-50 border border-lime-300 text-lime-900 flex items-start gap-3"
                 >
-                  <AlertCircle className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
+                  <Sparkles className="w-5 h-5 text-lime-600 shrink-0 mt-0.5" />
                   <div className="text-sm">
-                    <p className="font-bold">Form Validation Passed (Supabase .env Setup Required)</p>
-                    <p className="mt-1 text-amber-900">{statusMessage}</p>
-                    <p className="mt-2 text-xs font-mono bg-amber-100/80 p-2 rounded-lg">
-                      Open .env and set VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY from your Supabase dashboard.
-                    </p>
+                    <p className="font-bold">Demo Submission Previewed!</p>
+                    <p className="mt-0.5 text-lime-800">{statusMessage}</p>
                   </div>
                 </motion.div>
               )}
