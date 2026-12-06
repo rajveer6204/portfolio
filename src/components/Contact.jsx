@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { siteConfig } from '../config/siteConfig';
+import { submitInquiry } from '../services/inquiryService';
 import { Mail, MapPin, Send, CheckCircle2, AlertCircle, Copy, Check, Loader2, Sparkles } from 'lucide-react';
 import { GithubIcon, LinkedinIcon } from './SocialIcons';
 import { motion } from 'framer-motion';
@@ -144,56 +145,29 @@ export const Contact = () => {
     setStatus('loading');
     setStatusMessage('');
 
-    const formspreeId = contactForm?.formspreeId;
-    const isFormspreeConfigured =
-      formspreeId &&
-      !formspreeId.includes('TODO') &&
-      formspreeId.trim().length > 3;
+    const result = await submitInquiry({
+      name: formData.name,
+      email: formData.email,
+      phone: formData.phone,
+      subject: formData.subject,
+      message: formData.message
+    });
 
-    if (isFormspreeConfigured) {
-      try {
-        const endpoint = formspreeId.startsWith('http')
-          ? formspreeId
-          : `https://formspree.io/f/${formspreeId}`;
-
-        const response = await fetch(endpoint, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            Accept: 'application/json'
-          },
-          body: JSON.stringify({
-            name: formData.name.trim(),
-            email: formData.email.trim(),
-            phone: formData.phone ? formData.phone.trim() : 'Not provided',
-            subject: formData.subject.trim(),
-            message: formData.message.trim()
-          })
-        });
-
-        if (response.ok) {
-          setStatus('success');
-          setStatusMessage('Your message has been sent! I will get back to you shortly.');
-          setFormData({ name: '', email: '', phone: '', subject: '', message: '', _honeypot: '' });
-          setTouched({});
-          setErrors({});
-        } else {
-          const data = await response.json().catch(() => ({}));
-          throw new Error(data.error || 'Failed to send message.');
-        }
-      } catch (err) {
-        setStatus('error');
-        setStatusMessage(err.message || 'Could not send message. Please try again or email directly.');
-      }
+    if (result.success) {
+      setStatus('success');
+      setStatusMessage(result.message);
+      setFormData({ name: '', email: '', phone: '', subject: '', message: '', _honeypot: '' });
+      setTouched({});
+      setErrors({});
+    } else if (result.isConfigError) {
+      setStatus('demo_success');
+      setStatusMessage('Demo Mode: Form validation & submission preview succeeded!');
+      setFormData({ name: '', email: '', phone: '', subject: '', message: '', _honeypot: '' });
+      setTouched({});
+      setErrors({});
     } else {
-      // Website Demo Mode
-      setTimeout(() => {
-        setStatus('demo_success');
-        setStatusMessage('Demo Mode: Form validation & submission preview succeeded!');
-        setFormData({ name: '', email: '', phone: '', subject: '', message: '', _honeypot: '' });
-        setTouched({});
-        setErrors({});
-      }, 700);
+      setStatus('error');
+      setStatusMessage(result.message || 'Could not send message. Please try again.');
     }
   };
 
