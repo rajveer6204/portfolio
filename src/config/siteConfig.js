@@ -30,7 +30,7 @@ export const siteConfig = {
     email: "singhveerraj2302@gmail.com",
     github: "https://github.com/rajveer6204",
     linkedin: "https://www.linkedin.com/in/rajveer-singh-a0194930b/",
-    instagram: "https://www.instagram.com/",
+    instagram: "https://www.instagram.com/rajveer.0223?knvt=d2IyYnE0MTV1dGxr",
     resumeUrl: "/resume.pdf",
     // Set to a real path in /public (e.g. "/profile.jpg") when you add your own photo
     profileImage: "/profile.jpg"
