@@ -34,21 +34,9 @@ export const Hero = ({ onReplayIntro, onOpenResume }) => {
             transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
             className="lg:col-span-7"
           >
-            <div className="inline-flex items-center gap-2.5 mb-4">
-              <span className="inline-flex items-center justify-center w-6 h-6 rounded-sm bg-[#E50914] font-display text-base text-white">
-                R
-              </span>
-              <span className="text-xs font-extrabold tracking-[0.28em] text-[#A1A1AA] uppercase">
-                SERIES
-              </span>
-            </div>
-
-            <h1 className="font-display text-6xl sm:text-7xl lg:text-8xl text-[#F5F5F1] tracking-[0.06em] leading-[0.92]">
+            <h1 className="font-display text-6xl sm:text-7xl lg:text-8xl text-[#F5F5F1] tracking-[0.06em] leading-[0.92] mb-4">
               {personalInfo.firstName}
             </h1>
-            <p className="text-xs sm:text-sm font-extrabold tracking-[0.35em] text-[#E50914] uppercase mt-1 mb-4">
-              {seriesMeta.brandTag}
-            </p>
 
             {/* Metadata Line */}
             <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-[#A1A1AA] mb-3">

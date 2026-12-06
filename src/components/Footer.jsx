@@ -6,7 +6,7 @@ import { siteConfig } from '../config/siteConfig';
 const CURRENT_YEAR = new Date().getFullYear();
 
 export const Footer = () => {
-  const { personalInfo, seriesMeta } = siteConfig;
+  const { personalInfo } = siteConfig;
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -17,7 +17,7 @@ export const Footer = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
         <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-4 text-center sm:text-left">
           <span className="font-display text-lg text-[#F5F5F1] tracking-wider">
-            {seriesMeta.brandTitle}: <span className="text-[#E50914]">{seriesMeta.brandSubtitle}</span>
+            RAJVEER<span className="text-[#E50914]">.DEV</span>
           </span>
           <span>
             &copy; {CURRENT_YEAR} Rajveer Singh. All rights reserved.

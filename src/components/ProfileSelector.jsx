@@ -28,11 +28,8 @@ export const ProfileSelector = ({ onSelectProfile }) => {
       className="min-h-screen cinema-bg flex flex-col items-center justify-center px-4 py-12 relative overflow-hidden"
     >
       <div className="relative z-10 max-w-4xl w-full text-center">
-        <p className="font-display text-2xl sm:text-3xl text-[#F5F5F1] tracking-widest mb-1">
+        <p className="font-display text-2xl sm:text-3xl text-[#F5F5F1] tracking-widest mb-8">
           {seriesMeta.brandName}
-        </p>
-        <p className="text-[10px] font-bold uppercase tracking-[0.35em] text-[#E50914] mb-8">
-          {seriesMeta.brandTag}
         </p>
 
         <h1 className="text-2xl sm:text-4xl font-bold text-[#F5F5F1] tracking-tight mb-10">

@@ -65,15 +65,6 @@ export const OpeningIntro = ({ onComplete }) => {
           <h1 className="font-display text-5xl sm:text-7xl lg:text-8xl font-bold text-[#F5F5F1] tracking-[0.06em] leading-none drop-shadow-[0_0_32px_rgba(255,255,255,0.18)]">
             {seriesMeta.brandName}
           </h1>
-
-          <motion.p
-            initial={shouldReduceMotion ? {} : { opacity: 0, letterSpacing: '0.5em' }}
-            animate={{ opacity: 1, letterSpacing: '0.38em' }}
-            transition={{ duration: 0.65, delay: 0.2 }}
-            className="mt-1.5 text-[10px] sm:text-xs font-extrabold text-[#E50914] uppercase"
-          >
-            {seriesMeta.brandTag}
-          </motion.p>
         </motion.div>
 
         {/* Portrait + Intro Text + Play Button */}

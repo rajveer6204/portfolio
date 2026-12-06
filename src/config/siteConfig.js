@@ -3,7 +3,6 @@
 export const siteConfig = {
   seriesMeta: {
     brandName: "RAJVEER",
-    brandTag: "THE SERIES",
     tagline: "Every profile watches the same true story of Rajveer Singh — it only changes what plays first.",
     yearRange: "2024 – Present",
     rating: "U/A 16+",
