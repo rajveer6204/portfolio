@@ -1,6 +1,6 @@
 import React from 'react';
 import { siteConfig } from '../config/siteConfig';
-import { ExternalLink, ArrowRight, Smartphone, Cloud, ShoppingCart, Laptop } from 'lucide-react';
+import { ExternalLink, ArrowRight, Smartphone, Cloud, Code2, Laptop } from 'lucide-react';
 import { GithubIcon } from './SocialIcons';
 import { motion } from 'framer-motion';
 
@@ -185,7 +185,7 @@ export const ProjectsSection = () => {
             </div>
           </motion.div>
 
-          {/* ================= PROJECT 3: amazon Clone ================= */}
+          {/* ================= PROJECT 3: First HTML & CSS Project ================= */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -195,55 +195,56 @@ export const ProjectsSection = () => {
           >
             <div>
               <div className="flex items-center gap-3 mb-3">
-                <div className="w-10 h-10 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center font-bold">
-                  <ShoppingCart className="w-5 h-5" />
+                <div className="w-10 h-10 rounded-2xl bg-orange-100 text-orange-600 flex items-center justify-center font-bold">
+                  <Code2 className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="text-base font-extrabold text-slate-950 group-hover:text-amber-600 transition-colors">
-                    amazon Clone
+                  <h3 className="text-base font-extrabold text-slate-950 group-hover:text-orange-600 transition-colors">
+                    My First Project
                   </h3>
-                  <p className="text-[11px] font-semibold text-amber-600">E-Commerce Frontend</p>
+                  <p className="text-[11px] font-semibold text-orange-600">HTML &amp; CSS Only</p>
                 </div>
               </div>
 
               <p className="text-xs text-slate-600 leading-relaxed mb-4">
-                Frontend clone of Amazon shopping website featuring search, cart, and categorized product boxes.
+                My first web project built using HTML and CSS only to learn layout, structure, and styling fundamentals.
               </p>
 
               <div className="flex flex-wrap gap-1.5 mb-4">
                 <span className="px-2 py-0.5 rounded-full bg-slate-100 text-[10px] font-medium text-slate-700">HTML</span>
                 <span className="px-2 py-0.5 rounded-full bg-slate-100 text-[10px] font-medium text-slate-700">CSS</span>
-                <span className="px-2 py-0.5 rounded-full bg-slate-100 text-[10px] font-medium text-slate-700">JavaScript</span>
               </div>
             </div>
 
-            {/* Amazon Laptop Mockup */}
-            <div className="w-full h-32 bg-gradient-to-b from-amber-50 to-amber-100/60 rounded-2xl p-2 flex items-center justify-center mb-4 overflow-hidden border border-amber-150 relative">
-              <div className="w-24 h-16 bg-slate-900 rounded-t-lg p-1 flex flex-col justify-between shadow-md">
-                <div className="w-full h-3 bg-slate-800 rounded-xs flex items-center px-1">
-                  <span className="text-[5px] text-amber-400 font-bold">amazon</span>
+            {/* Clean HTML & CSS Visual Preview */}
+            <div className="w-full h-32 bg-gradient-to-b from-orange-50 to-orange-100/60 rounded-2xl p-2 flex items-center justify-center mb-4 overflow-hidden border border-orange-100">
+              <div className="w-24 h-16 bg-slate-900 rounded-lg p-1.5 flex flex-col justify-between shadow-md border border-slate-700">
+                <div className="flex items-center gap-1">
+                  <span className="w-1.5 h-1.5 rounded-full bg-red-400"></span>
+                  <span className="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+                  <span className="w-1.5 h-1.5 rounded-full bg-lime-400"></span>
                 </div>
-                <div className="grid grid-cols-2 gap-1 p-0.5">
-                  <div className="h-4 bg-amber-200/40 rounded-xs"></div>
-                  <div className="h-4 bg-amber-200/40 rounded-xs"></div>
+                <div className="text-center font-mono text-[8px] text-orange-300 font-bold">
+                  &lt;html&gt; &amp; css
                 </div>
-              </div>
-              <div className="absolute bottom-4 right-4 w-6 h-6 bg-amber-700/80 rounded-xs shadow-sm flex items-center justify-center text-[10px]">
-                📦
+                <div className="space-y-1">
+                  <div className="w-full h-1 bg-slate-700 rounded-xs"></div>
+                  <div className="w-2/3 h-1 bg-slate-700 rounded-xs"></div>
+                </div>
               </div>
             </div>
 
             <div className="flex items-center justify-between pt-2 border-t border-slate-100 text-xs font-semibold">
+              <span className="text-slate-500 text-[11px]">Static Web</span>
               <a
-                href="https://amazon-clone-rajveer.onrender.com"
+                href="https://github.com/rajveer6204"
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1 text-slate-800 hover:text-amber-600"
+                className="inline-flex items-center gap-1 text-slate-800 hover:text-orange-600"
               >
-                <span>Live Demo</span>
-                <ExternalLink className="w-3 h-3 text-amber-500" />
+                <span>GitHub</span>
+                <ExternalLink className="w-3 h-3 text-orange-500" />
               </a>
-              <span className="text-slate-400 text-[11px]">Static Clone</span>
             </div>
           </motion.div>
 

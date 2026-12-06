@@ -29,7 +29,7 @@ A modern, high-performance developer portfolio website engineered with **React 1
 
 1. **NearNest**: Community-based Android app connecting people in nearby residential communities, hostels, and campuses for essentials and sharing *(Kotlin, Jetpack Compose, Firebase)*.
 2. **Sky Vault**: A secure mini cloud file storage and management system *(React, Firebase, Supabase)*.
-3. **Amazon Clone**: Full-featured e-commerce storefront replica *(HTML, CSS, JavaScript)*.
+3. **My First Project**: First static web project built using HTML and CSS only *(HTML, CSS)*.
 4. **Developer Portfolio**: This responsive portfolio showcasing engineering growth and real projects.
 
 ---

@@ -92,16 +92,16 @@ export const siteConfig = {
       accentColor: "#38bdf8"
     },
     {
-      id: "amazon-clone",
-      name: "amazon Clone",
-      subtitle: "Frontend clone of Amazon shopping website.",
-      description: "Interactive e-commerce storefront created to practice HTML, CSS, JavaScript, responsive grid systems, and multi-tier navigation.",
-      tech: ["HTML", "CSS", "JavaScript"],
-      liveUrl: "https://amazon-clone-rajveer.onrender.com",
+      id: "first-html-css-project",
+      name: "My First Project",
+      subtitle: "HTML & CSS Only",
+      description: "My first web project built using HTML and CSS only to learn layout, structure, and styling fundamentals.",
+      tech: ["HTML", "CSS"],
+      liveUrl: null,
       githubUrl: "https://github.com/rajveer6204",
       category: "Frontend",
-      badge: "E-Commerce",
-      accentColor: "#f59e0b"
+      badge: "HTML & CSS",
+      accentColor: "#ea580c"
     },
     {
       id: "portfolio",
