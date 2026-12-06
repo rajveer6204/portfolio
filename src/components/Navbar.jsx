@@ -158,8 +158,7 @@ export const Navbar = () => {
           {/* Download Resume Button */}
           <a
             href={siteConfig.personalInfo.resumeUrl}
-            target="_blank"
-            rel="noreferrer"
+            download="Rajveer_Singh_Resume.pdf"
             className="inline-flex items-center gap-1.5 bg-lime-400 hover:bg-lime-500 text-slate-950 text-sm font-semibold px-4 py-2 rounded-full transition-all duration-200 shadow-sm shadow-lime-300/60 hover:shadow-md hover:shadow-lime-400/40 focus:outline-hidden focus:ring-2 focus:ring-lime-400"
           >
             <span>Download Resume</span>
@@ -233,8 +232,7 @@ export const Navbar = () => {
 
             <a
               href={siteConfig.personalInfo.resumeUrl}
-              target="_blank"
-              rel="noreferrer"
+              download="Rajveer_Singh_Resume.pdf"
               className="inline-flex items-center gap-1.5 bg-lime-400 text-slate-950 text-xs font-semibold px-4 py-2 rounded-full shadow-xs"
             >
               <span>Download Resume</span>
