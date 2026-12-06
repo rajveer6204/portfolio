@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { Mail, MapPin, Send, CheckCircle2, AlertCircle, Copy, Check, Loader2 } from 'lucide-react';
-import { GithubIcon, LinkedinIcon } from './SocialIcons';
+import { GithubIcon, LinkedinIcon, InstagramIcon } from './SocialIcons';
 import { siteConfig } from '../config/siteConfig';
 import { submitInquiry } from '../services/inquiryService';
 
@@ -131,31 +131,32 @@ export const Contact = () => {
   };
 
   return (
-    <section id="contact" className="py-16 sm:py-24 border-t border-white/5 bg-[#0B0B0F] scroll-mt-20">
+    <section id="contact" className="py-16 sm:py-24 border-t border-white/5 cinema-bg scroll-mt-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="max-w-3xl mb-12">
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#E50914] mb-2">
-            FINAL EPISODE
+        {/* Cinematic Finale Header matching reference video */}
+        <div className="text-center max-w-3xl mx-auto mb-12">
+          <p className="text-[11px] font-bold uppercase tracking-[0.28em] text-[#E50914] mb-2">
+            THE NEXT EPISODE
           </p>
-          <h2 className="font-display text-4xl sm:text-6xl text-[#F5F5F1] tracking-wide leading-none mb-3">
-            LET&apos;S CREATE SOMETHING EXTRAORDINARY.
+          <h2 className="font-display text-5xl sm:text-7xl text-[#F5F5F1] tracking-wider leading-none mb-3">
+            TO BE CONTINUED...
           </h2>
-          <p className="text-sm sm:text-base text-[#A3A3AD]">
-            Have an internship, software developer role, or project idea? Send me a message below.
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#A1A1AA]">
+            {personalInfo.name} • {personalInfo.title}
           </p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Left Column: Direct Channels */}
           <div className="lg:col-span-5 space-y-5">
-            <div className="bg-[#141418] border border-white/10 rounded-2xl p-6 flex items-start justify-between gap-4">
+            <div className="bg-[#121218] border border-white/10 rounded-2xl p-6 flex items-start justify-between gap-4">
               <div className="flex items-start gap-3.5">
                 <div className="w-11 h-11 rounded-xl bg-[#E50914]/15 text-[#E50914] flex items-center justify-center shrink-0">
                   <Mail className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="text-xs font-bold uppercase tracking-widest text-[#A3A3AD]">
-                    Direct Email
+                  <h3 className="text-xs font-bold uppercase tracking-widest text-[#A1A1AA]">
+                    Email
                   </h3>
                   <a
                     href={`mailto:${personalInfo.email}`}
@@ -182,13 +183,13 @@ export const Contact = () => {
               </button>
             </div>
 
-            <div className="bg-[#141418] border border-white/10 rounded-2xl p-6 flex items-center gap-4">
+            <div className="bg-[#121218] border border-white/10 rounded-2xl p-6 flex items-center gap-4">
               <div className="w-11 h-11 rounded-xl bg-[#E50914]/15 text-[#E50914] flex items-center justify-center shrink-0">
                 <MapPin className="w-5 h-5" />
               </div>
               <div>
-                <h3 className="text-xs font-bold uppercase tracking-widest text-[#A3A3AD]">
-                  Location &amp; Status
+                <h3 className="text-xs font-bold uppercase tracking-widest text-[#A1A1AA]">
+                  Location
                 </h3>
                 <p className="text-sm sm:text-base font-bold text-[#F5F5F1] mt-0.5">
                   {personalInfo.location} • Open to Internships &amp; SDE Roles
@@ -196,9 +197,9 @@ export const Contact = () => {
               </div>
             </div>
 
-            <div className="bg-[#141418] border border-white/10 rounded-2xl p-6">
-              <h3 className="text-xs font-bold uppercase tracking-widest text-[#A3A3AD] mb-4">
-                Developer Profiles
+            <div className="bg-[#121218] border border-white/10 rounded-2xl p-6">
+              <h3 className="text-xs font-bold uppercase tracking-widest text-[#A1A1AA] mb-4">
+                Connect
               </h3>
               <div className="flex flex-wrap gap-3">
                 <a
@@ -219,20 +220,29 @@ export const Contact = () => {
                   <LinkedinIcon className="w-4 h-4" />
                   <span>LinkedIn</span>
                 </a>
+                <a
+                  href={personalInfo.instagram}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-purple-600/80 hover:bg-purple-600 text-white text-xs sm:text-sm font-semibold transition-colors"
+                >
+                  <InstagramIcon className="w-4 h-4" />
+                  <span>Instagram</span>
+                </a>
               </div>
             </div>
           </div>
 
-          {/* Right Column: Contact Form */}
+          {/* Right Column: Supabase-backed Contact Form */}
           <motion.div
             initial={shouldReduceMotion ? {} : { opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-50px' }}
             transition={{ duration: 0.45 }}
-            className="lg:col-span-7 bg-[#141418] border border-white/10 rounded-2xl p-6 sm:p-8 shadow-2xl"
+            className="lg:col-span-7 bg-[#121218] border border-white/10 rounded-2xl p-6 sm:p-8 shadow-2xl"
           >
-            <h3 className="text-xl font-bold text-[#F5F5F1] mb-1">Send a Message</h3>
-            <p className="text-xs text-[#A3A3AD] mb-6">
+            <h3 className="text-xl font-bold text-[#F5F5F1] mb-1">Let&apos;s Build Together</h3>
+            <p className="text-xs text-[#A1A1AA] mb-6">
               Fields marked with <span className="text-[#E50914]">*</span> are required.
             </p>
 
@@ -257,7 +267,6 @@ export const Contact = () => {
             )}
 
             <form onSubmit={handleSubmit} noValidate className="space-y-4">
-              {/* Honeypot */}
               <input
                 type="text"
                 name="_honeypot"
@@ -270,7 +279,7 @@ export const Contact = () => {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label htmlFor="name" className="block text-xs font-bold uppercase tracking-wider text-[#A3A3AD] mb-1.5">
+                  <label htmlFor="name" className="block text-xs font-bold uppercase tracking-wider text-[#A1A1AA] mb-1.5">
                     Name <span className="text-[#E50914]">*</span>
                   </label>
                   <input
@@ -281,10 +290,8 @@ export const Contact = () => {
                     onChange={handleChange}
                     onBlur={() => handleBlur('name')}
                     placeholder="Your Name"
-                    className={`w-full px-4 py-3 rounded-lg bg-[#0B0B0F] border text-sm text-[#F5F5F1] placeholder:text-[#A3A3AD]/50 focus:outline-hidden transition-colors ${
-                      touched.name && errors.name
-                        ? 'border-[#E50914]'
-                        : 'border-white/10 focus:border-[#E50914]'
+                    className={`w-full px-4 py-3 rounded-lg bg-[#07070b] border text-sm text-[#F5F5F1] placeholder:text-[#A1A1AA]/50 focus:outline-hidden transition-colors ${
+                      touched.name && errors.name ? 'border-[#E50914]' : 'border-white/10 focus:border-[#E50914]'
                     }`}
                   />
                   {touched.name && errors.name && (
@@ -293,7 +300,7 @@ export const Contact = () => {
                 </div>
 
                 <div>
-                  <label htmlFor="email" className="block text-xs font-bold uppercase tracking-wider text-[#A3A3AD] mb-1.5">
+                  <label htmlFor="email" className="block text-xs font-bold uppercase tracking-wider text-[#A1A1AA] mb-1.5">
                     Email <span className="text-[#E50914]">*</span>
                   </label>
                   <input
@@ -304,10 +311,8 @@ export const Contact = () => {
                     onChange={handleChange}
                     onBlur={() => handleBlur('email')}
                     placeholder="you@example.com"
-                    className={`w-full px-4 py-3 rounded-lg bg-[#0B0B0F] border text-sm text-[#F5F5F1] placeholder:text-[#A3A3AD]/50 focus:outline-hidden transition-colors ${
-                      touched.email && errors.email
-                        ? 'border-[#E50914]'
-                        : 'border-white/10 focus:border-[#E50914]'
+                    className={`w-full px-4 py-3 rounded-lg bg-[#07070b] border text-sm text-[#F5F5F1] placeholder:text-[#A1A1AA]/50 focus:outline-hidden transition-colors ${
+                      touched.email && errors.email ? 'border-[#E50914]' : 'border-white/10 focus:border-[#E50914]'
                     }`}
                   />
                   {touched.email && errors.email && (
@@ -318,8 +323,8 @@ export const Contact = () => {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label htmlFor="phone" className="block text-xs font-bold uppercase tracking-wider text-[#A3A3AD] mb-1.5">
-                    Phone <span className="text-[#A3A3AD]/60 font-normal lowercase">(optional)</span>
+                  <label htmlFor="phone" className="block text-xs font-bold uppercase tracking-wider text-[#A1A1AA] mb-1.5">
+                    Phone <span className="text-[#A1A1AA]/60 font-normal lowercase">(optional)</span>
                   </label>
                   <input
                     id="phone"
@@ -329,10 +334,8 @@ export const Contact = () => {
                     onChange={handleChange}
                     onBlur={() => handleBlur('phone')}
                     placeholder="+91 98765 43210"
-                    className={`w-full px-4 py-3 rounded-lg bg-[#0B0B0F] border text-sm text-[#F5F5F1] placeholder:text-[#A3A3AD]/50 focus:outline-hidden transition-colors ${
-                      touched.phone && errors.phone
-                        ? 'border-[#E50914]'
-                        : 'border-white/10 focus:border-[#E50914]'
+                    className={`w-full px-4 py-3 rounded-lg bg-[#07070b] border text-sm text-[#F5F5F1] placeholder:text-[#A1A1AA]/50 focus:outline-hidden transition-colors ${
+                      touched.phone && errors.phone ? 'border-[#E50914]' : 'border-white/10 focus:border-[#E50914]'
                     }`}
                   />
                   {touched.phone && errors.phone && (
@@ -341,7 +344,7 @@ export const Contact = () => {
                 </div>
 
                 <div>
-                  <label htmlFor="subject" className="block text-xs font-bold uppercase tracking-wider text-[#A3A3AD] mb-1.5">
+                  <label htmlFor="subject" className="block text-xs font-bold uppercase tracking-wider text-[#A1A1AA] mb-1.5">
                     Subject <span className="text-[#E50914]">*</span>
                   </label>
                   <input
@@ -352,10 +355,8 @@ export const Contact = () => {
                     onChange={handleChange}
                     onBlur={() => handleBlur('subject')}
                     placeholder="Internship / Collaboration"
-                    className={`w-full px-4 py-3 rounded-lg bg-[#0B0B0F] border text-sm text-[#F5F5F1] placeholder:text-[#A3A3AD]/50 focus:outline-hidden transition-colors ${
-                      touched.subject && errors.subject
-                        ? 'border-[#E50914]'
-                        : 'border-white/10 focus:border-[#E50914]'
+                    className={`w-full px-4 py-3 rounded-lg bg-[#07070b] border text-sm text-[#F5F5F1] placeholder:text-[#A1A1AA]/50 focus:outline-hidden transition-colors ${
+                      touched.subject && errors.subject ? 'border-[#E50914]' : 'border-white/10 focus:border-[#E50914]'
                     }`}
                   />
                   {touched.subject && errors.subject && (
@@ -365,7 +366,7 @@ export const Contact = () => {
               </div>
 
               <div>
-                <label htmlFor="message" className="block text-xs font-bold uppercase tracking-wider text-[#A3A3AD] mb-1.5">
+                <label htmlFor="message" className="block text-xs font-bold uppercase tracking-wider text-[#A1A1AA] mb-1.5">
                   Message <span className="text-[#E50914]">*</span>
                 </label>
                 <textarea
@@ -376,10 +377,8 @@ export const Contact = () => {
                   onChange={handleChange}
                   onBlur={() => handleBlur('message')}
                   placeholder="Write your message here..."
-                  className={`w-full px-4 py-3 rounded-lg bg-[#0B0B0F] border text-sm text-[#F5F5F1] placeholder:text-[#A3A3AD]/50 focus:outline-hidden transition-colors resize-y ${
-                    touched.message && errors.message
-                      ? 'border-[#E50914]'
-                      : 'border-white/10 focus:border-[#E50914]'
+                  className={`w-full px-4 py-3 rounded-lg bg-[#07070b] border text-sm text-[#F5F5F1] placeholder:text-[#A1A1AA]/50 focus:outline-hidden transition-colors resize-y ${
+                    touched.message && errors.message ? 'border-[#E50914]' : 'border-white/10 focus:border-[#E50914]'
                   }`}
                 />
                 {touched.message && errors.message && (

@@ -1,329 +1,368 @@
-// Central Configuration for Rajveer Singh — "PORTFOLIO: THE SERIES"
+// Central Configuration for Rajveer Singh — Netflix-Inspired Portfolio
 
 export const siteConfig = {
   seriesMeta: {
-    brandTitle: "PORTFOLIO",
-    brandSubtitle: "THE SERIES",
-    tagline: "Every Developer Has a Story. Here's Mine.",
+    brandName: "RAJVEER",
+    brandTag: "THE SERIES",
+    tagline: "Every profile watches the same true story of Rajveer Singh — it only changes what plays first.",
+    yearRange: "2024 – Present",
     rating: "U/A 16+",
-    releaseYear: "2026",
-    seasonsCount: "3 Seasons",
-    qualityBadge: "4K • FULL STACK"
+    seasonsLabel: "3 Seasons"
   },
 
   personalInfo: {
-    name: "RAJVEER SINGH",
-    shortName: "Rajveer",
-    title: "Full Stack Developer | MERN Stack Developer | Computer Science Student",
+    name: "Rajveer Singh",
+    firstName: "RAJVEER",
+    title: "Aspiring Full Stack Developer",
+    subtitleLine: "ASPIRING FULL STACK DEVELOPER • B.TECH CSE • MERN & JAVA",
+    education: "B.Tech CSE (Full Stack Development)",
+    previousEducation: "Diploma in Mechanical Engineering",
+    location: "India",
     heroDescription:
-      "I'm a passionate developer who loves building modern digital experiences, solving real-world problems and turning ideas into functional applications.",
+      "B.Tech Computer Science Engineering student specializing in Full Stack Development. Transitioned from a Diploma in Mechanical Engineering into software engineering—building real-world web and cloud applications with React, Node.js, MongoDB, Java, and C++.",
     aboutStory: [
-      "I am a B.Tech Computer Science Engineering student specializing in Full Stack Web Development and practical Android application engineering.",
-      "My technical foundation began with a Diploma in Mechanical Engineering (2022–2024), where I built strong analytical discipline and systems thinking. Driven by curiosity for how software shapes everyday life, I transitioned into Computer Science and fell in love with building real applications.",
-      "From community-driven Android apps like NearNest in Kotlin & Jetpack Compose to cloud storage apps like Sky Vault and full-stack web experiences, I enjoy taking ideas from zero to shipped product while continuously learning."
+      "I am Rajveer Singh, a B.Tech Computer Science Engineering student specializing in Full Stack Development, based in India.",
+      "My technical journey began with a Diploma in Mechanical Engineering, which gave me a disciplined, analytical approach to solving problems. Driven by a strong interest in software engineering, I transitioned into Computer Science to build practical applications from the ground up.",
+      "Today, I focus on full-stack web development with React, Node.js, Express.js, MongoDB, SQL, and Supabase alongside strengthening my core foundations in Java, C++, and Data Structures and Algorithms."
     ],
-    careerGoal:
-      "Seeking Software Developer and Full Stack Developer internships and entry-level engineering roles where I can contribute clean code, solve real user problems, and grow with strong engineering teams.",
+    learningGoals:
+      "Continuously deepening system design, Data Structures & Algorithms, and scalable full-stack architecture while preparing for Software Developer and Full Stack Developer internships and roles.",
     email: "singhveerraj2302@gmail.com",
     github: "https://github.com/rajveer6204",
     linkedin: "https://www.linkedin.com/in/rajveer-singh-a0194930b/",
-    portfolioUrl: "https://rajveerportfoliocom.vercel.app/",
+    instagram: "https://www.instagram.com/",
     resumeUrl: "/resume.pdf",
-    location: "India"
+    // Set to a real path in /public (e.g. "/profile.jpg") when you add your own photo
+    profileImage: null
   },
 
   profiles: [
     {
       id: "developer",
       name: "Developer",
-      role: "Full Stack & Engineering",
-      tagline: "Dive straight into the overview, story & tech stack.",
+      subtitle: "The full series, in order",
       targetSection: "home",
-      accent: "from-red-600 to-rose-700",
+      gradient: "from-red-600 to-rose-800",
       badge: "MAIN"
     },
     {
-      id: "projects",
-      name: "Projects",
-      role: "Original Productions",
-      tagline: "Inspect NearNest, Sky Vault, and shipped builds.",
+      id: "designer",
+      name: "Designer",
+      subtitle: "UI craft, layout & motion",
       targetSection: "projects",
-      accent: "from-amber-500 to-orange-600",
-      badge: "SERIES"
+      gradient: "from-purple-600 to-indigo-800",
+      badge: "UI/UX"
     },
     {
-      id: "journey",
-      name: "My Journey",
-      role: "Seasons & Episodes",
-      tagline: "Follow the path from Mechanical Diploma to B.Tech CSE.",
-      targetSection: "experience",
-      accent: "from-emerald-500 to-teal-700",
+      id: "programmer",
+      name: "Programmer",
+      subtitle: "Tech stack, DSA & code",
+      targetSection: "skills",
+      gradient: "from-emerald-600 to-teal-800",
+      badge: "CODE"
+    },
+    {
+      id: "explorer",
+      name: "Explorer",
+      subtitle: "Journey & top moments",
+      targetSection: "journey",
+      gradient: "from-amber-500 to-orange-700",
       badge: "STORY"
     }
   ],
 
   continueExploring: [
     {
-      id: "ce-journey",
-      title: "My Developer Journey",
-      subtitle: "S01–S03 • Seasons & Episodes",
-      progress: 85,
-      targetId: "experience",
-      tag: "STORYLINE"
+      id: "ce-story",
+      tag: "EPISODE 01",
+      title: "THE FULL STORY",
+      description: "Resume dossier, education & stack overview.",
+      targetId: "full-story",
+      progress: 90,
+      accent: "from-red-900/60 to-zinc-900"
+    },
+    {
+      id: "ce-moments",
+      tag: "HIGHLIGHTS",
+      title: "TOP MOMENTS",
+      description: "Real milestones, projects & education.",
+      targetId: "top-moments",
+      progress: 80,
+      accent: "from-purple-900/60 to-zinc-900"
     },
     {
       id: "ce-skills",
-      title: "My Skills",
-      subtitle: "MERN, Kotlin, Python, Cloud DBs",
-      progress: 75,
+      tag: "UNIVERSE",
+      title: "MY SKILL UNIVERSE",
+      description: "Frontend, Backend, Databases, Java & C++.",
       targetId: "skills",
-      tag: "TECH STACK"
+      progress: 85,
+      accent: "from-sky-900/60 to-zinc-900"
     },
     {
       id: "ce-projects",
-      title: "My Projects",
-      subtitle: "NearNest, Sky Vault & More",
-      progress: 92,
+      tag: "ORIGINALS",
+      title: "PROJECT SHOWCASE",
+      description: "TaskTribe, Job Portal, Sky Vault & more.",
       targetId: "projects",
-      tag: "ORIGINALS"
+      progress: 95,
+      accent: "from-emerald-900/60 to-zinc-900"
     },
     {
-      id: "ce-experience",
-      title: "My Experience",
-      subtitle: "Education & Hands-On Building",
-      progress: 70,
+      id: "ce-journey",
+      tag: "SEASONS",
+      title: "MY JOURNEY",
+      description: "Mechanical Diploma to B.Tech CSE.",
+      targetId: "journey",
+      progress: 75,
+      accent: "from-amber-900/60 to-zinc-900"
+    },
+    {
+      id: "ce-about",
+      tag: "PROFILE",
+      title: "ABOUT ME",
+      description: "Background, interests & learning goals.",
       targetId: "about",
-      tag: "BACKGROUND"
-    },
-    {
-      id: "ce-achievements",
-      title: "My Achievements",
-      subtitle: "Milestones & Shipped Apps",
-      progress: 80,
-      targetId: "achievements",
-      tag: "HIGHLIGHTS"
+      progress: 70,
+      accent: "from-rose-900/60 to-zinc-900"
     }
   ],
 
-  seasons: [
+  topMoments: [
     {
-      seasonNumber: "01",
-      title: "SEASON 01 — THE BEGINNING",
-      subtitle: "Analytical Roots & The Transition Into Software",
-      episodes: [
-        {
-          ep: "E01",
-          title: "Diploma in Mechanical Engineering",
-          period: "2022 – 2024",
-          duration: "2 Years",
-          description:
-            "Built a strong engineering mindset, disciplined problem-solving habits, and structured systems thinking during my Diploma in Mechanical Engineering."
-        },
-        {
-          ep: "E02",
-          title: "The Pivot to Computer Science",
-          period: "2024",
-          duration: "Turning Point",
-          description:
-            "Transitioned from mechanical systems into software development—discovering the joy of writing code and building interactive interfaces with HTML and CSS."
-        }
+      badge: "EDUCATION",
+      title: "B.Tech CSE (Full Stack Development)",
+      period: "2024 – Present",
+      detail: "Pursuing Computer Science Engineering with specialization in Full Stack Development.",
+      glow: "border-red-500/30 hover:border-red-500/70"
+    },
+    {
+      badge: "FOUNDATION",
+      title: "Diploma in Mechanical Engineering",
+      period: "2022 – 2024",
+      detail: "Completed technical diploma before pivoting into Computer Science and software development.",
+      glow: "border-purple-500/30 hover:border-purple-500/70"
+    },
+    {
+      badge: "FULL STACK",
+      title: "Built TaskTribe & Job Portal",
+      period: "MERN Stack",
+      detail: "Engineered full-stack web applications using React, Node.js, Express.js, MongoDB, Mongoose, and JWT.",
+      glow: "border-sky-500/30 hover:border-sky-500/70"
+    },
+    {
+      badge: "CLOUD",
+      title: "Deployed Sky Vault Cloud Storage",
+      period: "Live on Vercel",
+      detail: "Built and deployed a cloud file storage web application with authentication and file management.",
+      glow: "border-emerald-500/30 hover:border-emerald-500/70"
+    }
+  ],
+
+  skillUniverse: [
+    {
+      id: "frontend",
+      label: "FRONTEND",
+      subtitle: "User interfaces & responsive web design",
+      skills: [
+        { name: "HTML", tag: "Semantic Markup", code: "H5" },
+        { name: "CSS", tag: "Flexbox, Grid & Styling", code: "C3" },
+        { name: "JavaScript", tag: "ES6+, DOM & Async", code: "JS" },
+        { name: "React", tag: "Components, Hooks & SPA", code: "Re" }
       ]
     },
     {
-      seasonNumber: "02",
-      title: "SEASON 02 — THE DEVELOPER ERA",
-      subtitle: "B.Tech CSE, Full Stack Web & Android Engineering",
-      episodes: [
-        {
-          ep: "E01",
-          title: "B.Tech in Computer Science Engineering",
-          period: "2024 – Present",
-          duration: "Ongoing",
-          description:
-            "Pursuing my B.Tech in Computer Science Engineering with a focus on core computer science, object-oriented programming, databases, and software architecture."
-        },
-        {
-          ep: "E02",
-          title: "Mastering the Full Stack (MERN & Beyond)",
-          period: "2025",
-          duration: "Core Stack",
-          description:
-            "Expanded from JavaScript fundamentals into React.js, Tailwind CSS, Node.js, Express.js, REST APIs, MongoDB, SQL, Firebase, and Supabase."
-        },
-        {
-          ep: "E03",
-          title: "Entering Android Development",
-          period: "2025 – 2026",
-          duration: "Mobile",
-          description:
-            "Learned Kotlin and Jetpack Compose in Android Studio to design native, community-focused mobile experiences."
-        }
+      id: "backend",
+      label: "BACKEND",
+      subtitle: "Server architecture & APIs",
+      skills: [
+        { name: "Node.js", tag: "Server Runtime", code: "Nj" },
+        { name: "Express.js", tag: "Routing & Middleware", code: "Ex" },
+        { name: "REST APIs", tag: "CRUD & JWT Auth", code: "API" }
       ]
     },
     {
-      seasonNumber: "03",
-      title: "SEASON 03 — ORIGINAL PRODUCTIONS",
-      subtitle: "Shipping Real Applications & Preparing for Industry",
-      episodes: [
-        {
-          ep: "E01",
-          title: "Shipping NearNest & Sky Vault",
-          period: "2025 – 2026",
-          duration: "Production",
-          description:
-            "Built and launched NearNest (community Android app) and Sky Vault (secure mini cloud file storage system) to solve real everyday problems."
-        },
-        {
-          ep: "E02",
-          title: "Preparing for Internships & Software Roles",
-          period: "Present",
-          duration: "Next Episode",
-          description:
-            "Refining full-stack engineering skills, building PORTFOLIO: THE SERIES with React + Supabase, and actively preparing for software developer internships."
-        }
+      id: "database",
+      label: "DATABASE",
+      subtitle: "Data modeling & cloud storage",
+      skills: [
+        { name: "MongoDB", tag: "NoSQL & Mongoose", code: "Mg" },
+        { name: "SQL", tag: "Relational Queries", code: "SQL" },
+        { name: "Supabase", tag: "Postgres, Auth & RLS", code: "Sb" }
+      ]
+    },
+    {
+      id: "programming",
+      label: "PROGRAMMING",
+      subtitle: "Core languages & problem solving",
+      skills: [
+        { name: "Java", tag: "OOP & Core Java", code: "Jv" },
+        { name: "C++", tag: "STL & Systems Logic", code: "C++" },
+        { name: "Data Structures and Algorithms", tag: "Problem Solving", code: "DSA" }
+      ]
+    },
+    {
+      id: "tools",
+      label: "TOOLS",
+      subtitle: "Development workflow & IDEs",
+      skills: [
+        { name: "Git", tag: "Version Control", code: "Git" },
+        { name: "GitHub", tag: "Repositories & Collaboration", code: "GH" },
+        { name: "VS Code", tag: "Primary Code Editor", code: "VS" },
+        { name: "Android Studio", tag: "Mobile Development IDE", code: "AS" }
       ]
     }
   ],
 
   projects: [
     {
-      id: "nearnest",
-      title: "NearNest",
-      tagline: "Need It. Get It Nearby.",
-      category: "Android App",
-      year: "2025 – 2026",
-      badge: "ORIGINAL SERIES",
+      id: "tasktribe",
+      rank: "01",
+      featured: true,
+      title: "TaskTribe",
+      tagline: "Full-Stack Team & Task Collaboration App",
+      category: "MERN Stack",
+      badge: "TOP PICK #1",
       description:
-        "A community-based Android application designed to connect people within nearby residential communities, hostels, apartments, and campuses for local essentials, sharing, and community convenience.",
+        "A full-stack task and team management web application built with React, Tailwind CSS, Axios, Node.js, Express.js, MongoDB, Mongoose, and JWT authentication.",
       highlights: [
-        "Built with native Kotlin and modern declarative UI using Jetpack Compose.",
-        "Integrated Firebase services for real-time community data and app workflows.",
-        "Designed around hyper-local sharing and everyday convenience for students and residents."
+        "Secure user authentication and protected routes using JSON Web Tokens (JWT).",
+        "RESTful API backend powered by Node.js, Express.js, and Mongoose schemas in MongoDB.",
+        "Responsive React + Tailwind CSS frontend communicating via Axios."
       ],
-      tech: ["Kotlin", "Jetpack Compose", "Android", "Firebase"],
-      liveUrl: "https://nearnest-website.vercel.app/",
+      tech: ["React", "Tailwind CSS", "Axios", "Node.js", "Express.js", "MongoDB", "Mongoose", "JWT"],
+      liveUrl: null,
       githubUrl: "https://github.com/rajveer6204",
-      posterTheme: "from-emerald-950 via-zinc-900 to-black",
-      accentColor: "#10b981"
+      posterGradient: "from-red-950 via-purple-950/60 to-[#0d0d12]",
+      accentHex: "#E50914"
+    },
+    {
+      id: "job-portal",
+      rank: "02",
+      featured: true,
+      title: "Job Portal",
+      tagline: "Full-Stack Career & Recruitment Platform",
+      category: "Full Stack Web",
+      badge: "TOP PICK #2",
+      description:
+        "A major full-stack development project enabling job seekers and recruiters to browse listings, manage applications, and interact through structured backend APIs.",
+      highlights: [
+        "End-to-end full-stack architecture connecting React frontend views to backend REST APIs.",
+        "Database-backed job listings and user workflows.",
+        "Responsive layout designed for desktop and mobile browsing."
+      ],
+      tech: ["React", "Node.js", "Express.js", "MongoDB", "REST APIs"],
+      liveUrl: null,
+      githubUrl: "https://github.com/rajveer6204",
+      posterGradient: "from-purple-950 via-indigo-950/60 to-[#0d0d12]",
+      accentHex: "#8B5CF6"
     },
     {
       id: "sky-vault",
+      rank: "03",
+      featured: true,
       title: "Sky Vault",
-      tagline: "A Secure Mini Cloud File Storage System.",
+      tagline: "Secure Mini Cloud File Storage System",
       category: "Cloud Web App",
-      year: "2025 – 2026",
-      badge: "FEATURED",
+      badge: "TOP PICK #3",
       description:
-        "A cloud-based mini file storage web application focused on secure authentication, cloud file storage, and clean file management.",
+        "A cloud-based mini file storage application focused on secure authentication, cloud file uploads, and clean file management.",
       highlights: [
-        "Implemented user authentication and access control using Firebase and Supabase.",
-        "Clean web interface for uploading, organizing, and managing cloud files.",
-        "Deployed live on Vercel for fast global access."
+        "Authenticated user access and cloud storage management.",
+        "Clean web interface deployed live on Vercel.",
+        "Built to practice secure cloud storage workflows."
       ],
-      tech: ["Firebase", "Supabase", "React", "Web"],
+      tech: ["React", "Supabase", "HTML", "CSS", "JavaScript"],
       liveUrl: "https://sky-vault-three.vercel.app/",
       githubUrl: "https://github.com/rajveer6204",
-      posterTheme: "from-sky-950 via-zinc-900 to-black",
-      accentColor: "#38bdf8"
+      posterGradient: "from-sky-950 via-slate-900 to-[#0d0d12]",
+      accentHex: "#38BDF8"
     },
     {
-      id: "portfolio-series",
-      title: "Portfolio: The Series",
-      tagline: "Every Developer Has a Story. Here's Mine.",
-      category: "Full Stack Web",
-      year: "2026",
-      badge: "NEW RELEASE",
+      id: "personal-portfolio",
+      rank: "04",
+      featured: false,
+      title: "Personal Web Portfolio",
+      tagline: "Frontend Web Development Foundations",
+      category: "Frontend",
+      badge: "FOUNDATIONS",
       description:
-        "This Netflix-inspired personal developer portfolio website built with React, Vite, Tailwind CSS, Framer Motion, and a live Supabase PostgreSQL contact backend.",
+        "A personal frontend web project built using HTML, CSS, and JavaScript to showcase my early web development journey, layouts, and interactive UI practice.",
       highlights: [
-        "Cinematic opening sequence, profile switcher, and season/episode journey layout.",
-        "Accessible keyboard navigation, reduced-motion support, and responsive rails.",
-        "Live Supabase PostgreSQL contact form integration with validation and honeypot protection."
+        "Crafted with core HTML, CSS, and JavaScript fundamentals.",
+        "Evolved into this Netflix-inspired React + Vite + Supabase portfolio."
       ],
-      tech: ["React", "Vite", "Tailwind CSS", "Framer Motion", "Supabase"],
+      tech: ["HTML", "CSS", "JavaScript"],
       liveUrl: "https://rajveerportfoliocom.vercel.app/",
-      githubUrl: "https://github.com/rajveer6204/portfolio",
-      posterTheme: "from-red-950 via-zinc-900 to-black",
-      accentColor: "#e50914"
-    },
-    {
-      id: "first-web-project",
-      title: "My First Web Project",
-      tagline: "Where the Web Journey Started.",
-      category: "Frontend Foundations",
-      year: "2024",
-      badge: "SEASON 01",
-      description:
-        "My very first static web project built using pure HTML and CSS to practice page structure, layouts, typography, and styling fundamentals.",
-      highlights: [
-        "Written strictly with semantic HTML5 and CSS3 without external frameworks.",
-        "Marked the transition from Mechanical Engineering into web development."
-      ],
-      tech: ["HTML", "CSS"],
-      liveUrl: null,
       githubUrl: "https://github.com/rajveer6204/PROJECT",
-      posterTheme: "from-amber-950 via-zinc-900 to-black",
-      accentColor: "#f59e0b"
+      posterGradient: "from-amber-950 via-zinc-900 to-[#0d0d12]",
+      accentHex: "#F59E0B"
     }
   ],
 
-  skills: [
+  journeySeasons: [
     {
-      category: "Programming Languages",
-      subtitle: "Core languages for web, backend & mobile",
-      items: ["Java", "Python", "Kotlin", "JavaScript", "F#"]
+      season: "01",
+      title: "SEASON 01 — MECHANICAL TO CODE",
+      subtitle: "Diploma in Mechanical Engineering & Transition to CS",
+      episodes: [
+        {
+          ep: "E01",
+          title: "Mechanical Engineering Diploma",
+          period: "2022 – 2024",
+          description:
+            "Completed a Diploma in Mechanical Engineering, building strong analytical discipline and structured engineering thinking."
+        },
+        {
+          ep: "E02",
+          title: "Transition into Computer Science",
+          period: "2024",
+          description:
+            "Decided to pivot into software engineering—starting from web fundamentals with HTML, CSS, and JavaScript."
+        }
+      ]
     },
     {
-      category: "Frontend Development",
-      subtitle: "Responsive interfaces & modern UI systems",
-      items: ["HTML", "CSS", "JavaScript", "React.js", "Tailwind CSS", "Framer Motion"]
+      season: "02",
+      title: "SEASON 02 — B.TECH CSE & CORE PROGRAMMING",
+      subtitle: "Full Stack Specialization, Java, C++ & DSA",
+      episodes: [
+        {
+          ep: "E01",
+          title: "B.Tech CSE (Full Stack Development)",
+          period: "2024 – Present",
+          description:
+            "Enrolled in B.Tech Computer Science Engineering specializing in Full Stack Development."
+        },
+        {
+          ep: "E02",
+          title: "Learning Programming & Software Development",
+          period: "Ongoing",
+          description:
+            "Practicing Java, C++, Data Structures and Algorithms, React, Node.js, Express.js, MongoDB, SQL, and Supabase."
+        }
+      ]
     },
     {
-      category: "Backend Development",
-      subtitle: "Server logic, APIs & integrations",
-      items: ["Node.js", "Express.js", "REST APIs"]
-    },
-    {
-      category: "Databases",
-      subtitle: "Relational, NoSQL & BaaS platforms",
-      items: ["MongoDB", "SQL", "Firebase", "Supabase"]
-    },
-    {
-      category: "Android Development",
-      subtitle: "Modern native Android engineering",
-      items: ["Kotlin", "Jetpack Compose", "Android SDK", "Firebase"]
-    },
-    {
-      category: "Tools and Platforms",
-      subtitle: "Daily workflow, version control & deployment",
-      items: ["Git", "GitHub", "VS Code", "Android Studio", "IntelliJ IDEA", "Vercel", "Vite"]
-    }
-  ],
-
-  achievements: [
-    {
-      type: "Education",
-      title: "B.Tech in Computer Science Engineering",
-      period: "2024 – Present",
-      detail: "Specializing in Full Stack Development, software engineering principles, and practical application building."
-    },
-    {
-      type: "Education",
-      title: "Diploma in Mechanical Engineering",
-      period: "2022 – 2024",
-      detail: "Completed technical diploma before transitioning into Computer Science and software engineering."
-    },
-    {
-      type: "Technical Milestone",
-      title: "Shipped NearNest & Sky Vault",
-      period: "2025 – 2026",
-      detail: "Designed, built, and deployed real-world Android and cloud storage applications with live web presence."
-    },
-    {
-      type: "Technical Milestone",
-      title: "Full Stack Portfolio with Live Supabase Backend",
-      period: "2026",
-      detail: "Engineered a production React + Vite portfolio connected to Supabase PostgreSQL with Row-Level Security."
+      season: "03",
+      title: "SEASON 03 — BUILDING REAL-WORLD PROJECTS",
+      subtitle: "Growing as a Full Stack Developer",
+      episodes: [
+        {
+          ep: "E01",
+          title: "Building Real-World Projects",
+          period: "2025 – 2026",
+          description:
+            "Built TaskTribe (MERN + JWT), Job Portal, Sky Vault (Cloud Storage), and this full-stack Portfolio."
+        },
+        {
+          ep: "E02",
+          title: "Growing as a Full Stack Developer",
+          period: "Present",
+          description:
+            "Continuously refining problem-solving and engineering skills while preparing for Software Developer internships and full-time roles."
+        }
+      ]
     }
   ]
 };

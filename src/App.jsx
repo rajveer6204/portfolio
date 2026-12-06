@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, Suspense, lazy } from 'react';
 import { AnimatePresence } from 'framer-motion';
 import { siteConfig } from './config/siteConfig';
 import { OpeningIntro } from './components/OpeningIntro';
@@ -7,14 +7,20 @@ import { CustomCursor } from './components/CustomCursor';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { ContinueExploring } from './components/ContinueExploring';
+import { FullStorySection } from './components/FullStorySection';
+import { AchievementsSection } from './components/AchievementsSection';
+import { SkillsSection } from './components/SkillsSection';
+import { ProjectsSection } from './components/ProjectsSection';
+import { TopPicksSection } from './components/TopPicksSection';
 import { AboutSection } from './components/AboutSection';
 import { JourneySection } from './components/JourneySection';
-import { ProjectsSection } from './components/ProjectsSection';
-import { SkillsSection } from './components/SkillsSection';
-import { AchievementsSection } from './components/AchievementsSection';
-import { ResumeSection } from './components/ResumeSection';
 import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
+import { ResumeModal } from './components/ResumeModal';
+
+const ProjectModal = lazy(() =>
+  import('./components/ProjectModal').then((m) => ({ default: m.ProjectModal }))
+);
 
 function App() {
   const [showIntro, setShowIntro] = useState(() => {
@@ -26,6 +32,9 @@ function App() {
     return siteConfig.profiles.find((p) => p.id === savedId) || null;
   });
 
+  const [activeProject, setActiveProject] = useState(null);
+  const [resumeOpen, setResumeOpen] = useState(false);
+
   const handleIntroComplete = () => {
     sessionStorage.setItem('portfolio_intro_seen', 'true');
     setShowIntro(false);
@@ -35,7 +44,6 @@ function App() {
     sessionStorage.setItem('portfolio_profile', profile.id);
     setSelectedProfile(profile);
 
-    // Smoothly scroll to the selected profile's target section after mounting
     setTimeout(() => {
       if (profile.targetSection && profile.targetSection !== 'home') {
         const el = document.getElementById(profile.targetSection);
@@ -55,16 +63,12 @@ function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const handleReplayIntro = () => {
-    setShowIntro(true);
-  };
-
   useEffect(() => {
     document.documentElement.classList.add('dark');
   }, []);
 
   return (
-    <div className="min-h-screen bg-[#0B0B0F] text-[#F5F5F1] selection:bg-[#E50914] selection:text-white flex flex-col">
+    <div className="min-h-screen bg-[#07070b] text-[#F5F5F1] selection:bg-[#E50914] selection:text-white flex flex-col">
       <CustomCursor />
 
       <AnimatePresence mode="wait">
@@ -77,21 +81,37 @@ function App() {
 
       {!showIntro && selectedProfile && (
         <>
-          <Navbar activeProfile={selectedProfile} onSwitchProfile={handleSwitchProfile} />
+          <Navbar
+            activeProfile={selectedProfile}
+            onSwitchProfile={handleSwitchProfile}
+            onOpenResume={() => setResumeOpen(true)}
+          />
 
           <main className="flex-1">
-            <Hero onReplayIntro={handleReplayIntro} />
+            <Hero
+              onReplayIntro={() => setShowIntro(true)}
+              onOpenResume={() => setResumeOpen(true)}
+            />
             <ContinueExploring />
-            <AboutSection />
-            <SkillsSection />
-            <ProjectsSection />
-            <JourneySection />
+            <FullStorySection onOpenResume={() => setResumeOpen(true)} />
             <AchievementsSection />
-            <ResumeSection />
+            <SkillsSection />
+            <ProjectsSection onSelectProject={setActiveProject} />
+            <TopPicksSection onSelectProject={setActiveProject} />
+            <AboutSection />
+            <JourneySection />
             <Contact />
           </main>
 
           <Footer />
+
+          {activeProject && (
+            <Suspense fallback={null}>
+              <ProjectModal project={activeProject} onClose={() => setActiveProject(null)} />
+            </Suspense>
+          )}
+
+          <ResumeModal isOpen={resumeOpen} onClose={() => setResumeOpen(false)} />
         </>
       )}
     </div>
