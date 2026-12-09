@@ -50,16 +50,34 @@ export const ProjectsSection = ({ onSelectProject }) => {
 
         {/* Horizontally scrollable rail on mobile, 4-col grid on desktop */}
         <div className="flex md:grid md:grid-cols-2 lg:grid-cols-4 gap-6 overflow-x-auto md:overflow-visible pb-4 md:pb-0 hide-scrollbar snap-x snap-mandatory">
-          {filtered.map((project, idx) => (
-            <motion.article
-              key={project.id}
-              initial={shouldReduceMotion ? {} : { opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-40px' }}
-              transition={{ duration: 0.4, delay: idx * 0.07 }}
-              whileHover={shouldReduceMotion ? {} : { y: -6 }}
-              className="snap-start shrink-0 w-[82vw] sm:w-[320px] md:w-auto group bg-[#121218] hover:bg-[#1a1a22] border border-white/10 hover:border-[#E50914]/65 rounded-2xl overflow-hidden flex flex-col justify-between transition-all duration-300 shadow-lg"
-            >
+          {filtered.map((project, idx) => {
+            const targetUrl = project.liveUrl || project.githubUrl;
+            const openProject = () => {
+              if (targetUrl) {
+                window.open(targetUrl, '_blank', 'noopener,noreferrer');
+              }
+            };
+
+            return (
+              <motion.article
+                key={project.id}
+                role="link"
+                tabIndex={0}
+                aria-label={`Open ${project.title} website in new tab`}
+                onClick={openProject}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    openProject();
+                  }
+                }}
+                initial={shouldReduceMotion ? {} : { opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: '-40px' }}
+                transition={{ duration: 0.4, delay: idx * 0.07 }}
+                whileHover={shouldReduceMotion ? {} : { y: -6 }}
+                className="snap-start shrink-0 w-[82vw] sm:w-[320px] md:w-auto group bg-[#121218] hover:bg-[#1a1a22] border border-white/10 hover:border-[#E50914]/65 rounded-2xl overflow-hidden flex flex-col justify-between transition-all duration-300 shadow-lg cursor-pointer focus:outline-hidden focus:ring-2 focus:ring-[#E50914]"
+              >
               <div>
                 <ProjectPoster project={project} />
 
@@ -90,7 +108,10 @@ export const ProjectsSection = ({ onSelectProject }) => {
               <div className="px-5 py-3.5 bg-[#0b0b10] border-t border-white/10 flex items-center justify-between gap-2">
                 <button
                   type="button"
-                  onClick={() => onSelectProject(project)}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    onSelectProject(project);
+                  }}
                   className="inline-flex items-center gap-1.5 text-xs font-bold text-[#F5F5F1] hover:text-[#E50914] transition-colors cursor-pointer"
                 >
                   <Info className="w-3.5 h-3.5 text-[#E50914]" />
@@ -103,6 +124,7 @@ export const ProjectsSection = ({ onSelectProject }) => {
                       href={project.liveUrl}
                       target="_blank"
                       rel="noreferrer"
+                      onClick={(e) => e.stopPropagation()}
                       className="p-1.5 rounded-md bg-white/5 hover:bg-[#E50914] text-[#F5F5F1] transition-colors"
                       aria-label={`${project.title} Live Demo`}
                       title="Live Demo"
@@ -114,6 +136,7 @@ export const ProjectsSection = ({ onSelectProject }) => {
                     href={project.githubUrl}
                     target="_blank"
                     rel="noreferrer"
+                    onClick={(e) => e.stopPropagation()}
                     className="p-1.5 rounded-md bg-white/5 hover:bg-white/20 text-[#F5F5F1] transition-colors"
                     aria-label={`${project.title} GitHub`}
                     title="GitHub"
@@ -123,7 +146,8 @@ export const ProjectsSection = ({ onSelectProject }) => {
                 </div>
               </div>
             </motion.article>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>

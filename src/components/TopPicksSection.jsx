@@ -19,16 +19,34 @@ export const TopPicksSection = ({ onSelectProject }) => {
         </h2>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {topPicks.map((project, idx) => (
-            <motion.div
-              key={project.id}
-              initial={shouldReduceMotion ? {} : { opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-40px' }}
-              transition={{ duration: 0.4, delay: idx * 0.08 }}
-              whileHover={shouldReduceMotion ? {} : { y: -6 }}
-              className={`relative rounded-2xl bg-gradient-to-br ${project.posterGradient} border border-white/12 hover:border-[#E50914]/70 p-6 flex flex-col justify-between min-h-[260px] shadow-xl transition-all group overflow-hidden`}
-            >
+          {topPicks.map((project, idx) => {
+            const targetUrl = project.liveUrl || project.githubUrl;
+            const openProject = () => {
+              if (targetUrl) {
+                window.open(targetUrl, '_blank', 'noopener,noreferrer');
+              }
+            };
+
+            return (
+              <motion.div
+                key={project.id}
+                role="link"
+                tabIndex={0}
+                aria-label={`Open ${project.title} website in new tab`}
+                onClick={openProject}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    openProject();
+                  }
+                }}
+                initial={shouldReduceMotion ? {} : { opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: '-40px' }}
+                transition={{ duration: 0.4, delay: idx * 0.08 }}
+                whileHover={shouldReduceMotion ? {} : { y: -6 }}
+                className={`relative rounded-2xl bg-gradient-to-br ${project.posterGradient} border border-white/12 hover:border-[#E50914]/70 p-6 flex flex-col justify-between min-h-[260px] shadow-xl transition-all group overflow-hidden cursor-pointer focus:outline-hidden focus:ring-2 focus:ring-[#E50914]`}
+              >
               {/* Large Background Ranking Number */}
               <span
                 aria-hidden="true"
@@ -57,7 +75,10 @@ export const TopPicksSection = ({ onSelectProject }) => {
               <div className="relative z-10 flex items-center justify-between pt-4 border-t border-white/10">
                 <button
                   type="button"
-                  onClick={() => onSelectProject(project)}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    onSelectProject(project);
+                  }}
                   className="inline-flex items-center gap-1.5 text-xs font-bold text-[#F5F5F1] hover:text-[#E50914] transition-colors cursor-pointer"
                 >
                   <Info className="w-3.5 h-3.5 text-[#E50914]" />
@@ -70,6 +91,7 @@ export const TopPicksSection = ({ onSelectProject }) => {
                       href={project.liveUrl}
                       target="_blank"
                       rel="noreferrer"
+                      onClick={(e) => e.stopPropagation()}
                       className="p-1.5 rounded-md bg-white/10 hover:bg-[#E50914] text-white transition-colors"
                       aria-label={`${project.title} Live Demo`}
                     >
@@ -80,6 +102,7 @@ export const TopPicksSection = ({ onSelectProject }) => {
                     href={project.githubUrl}
                     target="_blank"
                     rel="noreferrer"
+                    onClick={(e) => e.stopPropagation()}
                     className="p-1.5 rounded-md bg-white/10 hover:bg-white/25 text-white transition-colors"
                     aria-label={`${project.title} GitHub`}
                   >
@@ -88,7 +111,8 @@ export const TopPicksSection = ({ onSelectProject }) => {
                 </div>
               </div>
             </motion.div>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>
