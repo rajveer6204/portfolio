@@ -69,7 +69,7 @@ export const FullStorySection = ({ onOpenResume }) => {
                   </div>
                   <div className="p-4 rounded-xl bg-[#07070b] border border-white/10">
                     <p className="text-sm font-bold text-[#F5F5F1]">{personalInfo.previousEducation}</p>
-                    <p className="text-xs text-[#A1A1AA] mt-1">2022 – 2024</p>
+                    <p className="text-xs text-[#A1A1AA] mt-1">2019 – 2022</p>
                   </div>
                 </div>
               </div>

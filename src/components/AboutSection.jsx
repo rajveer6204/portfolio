@@ -11,7 +11,7 @@ export const AboutSection = () => {
     {
       icon: GraduationCap,
       title: 'Education',
-      text: `${personalInfo.education} (2024–Present) • ${personalInfo.previousEducation} (2022–2024).`
+      text: `${personalInfo.education} (2024–Present) • ${personalInfo.previousEducation} (2019–2022).`
     },
     {
       icon: Code2,

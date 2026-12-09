@@ -21,7 +21,7 @@ export const siteConfig = {
       "B.Tech Computer Science Engineering student specializing in Full Stack Development. Transitioned from a Diploma in Mechanical Engineering into software engineering—building real-world web and cloud applications with React, Node.js, MongoDB, Java, and C++.",
     aboutStory: [
       "I am Rajveer Singh, a B.Tech Computer Science Engineering student specializing in Full Stack Development, based in India.",
-      "My technical journey began with a Diploma in Mechanical Engineering, which gave me a disciplined, analytical approach to solving problems. Driven by a strong interest in software engineering, I transitioned into Computer Science to build practical applications from the ground up.",
+      "My journey began with a Diploma in Mechanical Engineering (2019–2022), followed by working as a Diploma Holder for 6 months and then as an HR professional. Those experiences gave me strong analytical discipline, communication skills, and real-world workplace perspective before I transitioned into Computer Science.",
       "Today, I focus on full-stack web development with React, Node.js, Express.js, MongoDB, SQL, and Supabase alongside strengthening my core foundations in Java, C++, and Data Structures and Algorithms."
     ],
     learningGoals:
@@ -138,8 +138,8 @@ export const siteConfig = {
     {
       badge: "FOUNDATION",
       title: "Diploma in Mechanical Engineering",
-      period: "2022 – 2024",
-      detail: "Completed technical diploma before pivoting into Computer Science and software development.",
+      period: "2019 – 2022",
+      detail: "Completed technical diploma, followed by 6 months as a Diploma Holder and subsequent experience in HR before pivoting to CS.",
       glow: "border-purple-500/30 hover:border-purple-500/70"
     },
     {
@@ -302,22 +302,29 @@ export const siteConfig = {
   journeySeasons: [
     {
       season: "01",
-      title: "SEASON 01 — MECHANICAL TO CODE",
-      subtitle: "Diploma in Mechanical Engineering & Transition to CS",
+      title: "SEASON 01 — FOUNDATIONS & INDUSTRY",
+      subtitle: "Diploma in Mechanical Engineering, Diploma Holder & HR Experience",
       episodes: [
         {
           ep: "E01",
-          title: "Mechanical Engineering Diploma",
-          period: "2022 – 2024",
+          title: "Diploma in Mechanical Engineering",
+          period: "2019 – 2022",
           description:
-            "Completed a Diploma in Mechanical Engineering, building strong analytical discipline and structured engineering thinking."
+            "Completed my Diploma in Mechanical Engineering, building strong analytical discipline and structured engineering thinking."
         },
         {
           ep: "E02",
-          title: "Transition into Computer Science",
-          period: "2024",
+          title: "Diploma Holder — Industry Role",
+          period: "6 Months",
           description:
-            "Decided to pivot into software engineering—starting from web fundamentals with HTML, CSS, and JavaScript."
+            "Worked in industry as a Diploma Holder for 6 months, gaining hands-on professional discipline and teamwork experience."
+        },
+        {
+          ep: "E03",
+          title: "Human Resources (HR) Role",
+          period: "Post-Diploma",
+          description:
+            "Transitioned into an HR role after 6 months, developing strong communication, coordination, and people-management skills before moving into Computer Science."
         }
       ]
     },
